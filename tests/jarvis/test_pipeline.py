@@ -200,7 +200,7 @@ def test_lag_waits_last_until_the_morning_deadline_within_the_job_cap():
     # Evening and night runs: the deadline is far, the job cap (285 min) decides.
     assert lag_retries(friday, trt("2026-11-20 22:47")) == 19
     assert lag_retries(friday, trt("2026-11-21 03:58")) == 19
-    # Morning run: only until 11:00 TRT.
-    assert lag_retries(friday, trt("2026-11-21 09:17")) == 6
+    # Morning run: only until 13:00 TRT.
+    assert lag_retries(friday, trt("2026-11-21 09:17")) == 14
     # Past the deadline (weekend catch-up): the old minimum still applies.
     assert lag_retries(friday, trt("2026-11-22 10:00")) == LAG_RETRIES
