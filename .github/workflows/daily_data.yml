@@ -202,11 +202,11 @@ jobs:
         run: |
           set -euo pipefail
           python -m jarvis.status --data-dir data | tee -a "$GITHUB_OUTPUT"
-          # A run that is still without a result in the morning or daytime has
-          # waited out Yahoo's gap in vain; later slots may never come (GitHub
-          # drops some), so it says why there is no result.
+          # A run that is still without a result in the afternoon has waited
+          # out Yahoo's gap in vain (it can last until ~11:45 TRT); later slots
+          # may never come (GitHub drops some), so it says why there is no result.
           HOUR=$((10#$(date +%H)))
-          if grep -q '^done=false' "$GITHUB_OUTPUT" && [ "$HOUR" -ge 8 ] && [ "$HOUR" -lt 18 ]; then
+          if grep -q '^done=false' "$GITHUB_OUTPUT" && [ "$HOUR" -ge 12 ] && [ "$HOUR" -lt 18 ]; then
             echo "gave_up=true" >> "$GITHUB_OUTPUT"
           fi
 
