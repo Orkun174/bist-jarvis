@@ -195,7 +195,7 @@ def add_news_to_daily(data_dir: Path | str, day: str | None = None,
                       fetch: Callable[[str], list[dict]] = fetch_news,
                       classifier: Callable | None = None,
                       pause: float = REQUEST_PAUSE_SECONDS) -> dict:
-    """Write headline sentiment for the day's recommendations into daily/<day>.json."""
+    """Write headline sentiment for the day's watchlist and avoid list into daily/<day>.json."""
     folder = Path(data_dir) / "daily"
     days = sorted(path.stem for path in folder.glob("*.json"))
     day = day or (days[-1] if days else None)
@@ -203,7 +203,8 @@ def add_news_to_daily(data_dir: Path | str, day: str | None = None,
         return {"status": "skipped", "reason": "no_daily_result"}
     path = folder / f"{day}.json"
     daily = json.loads(path.read_text(encoding="utf-8"))
-    tickers = [item["ticker"] for item in daily.get("recommendations") or []]
+    named = (daily.get("recommendations") or []) + (daily.get("bottom") or [])
+    tickers = list(dict.fromkeys(item["ticker"] for item in named))
     if not tickers:
         return {"status": "skipped", "reason": "no_recommendations", "session": day}
     news = {}

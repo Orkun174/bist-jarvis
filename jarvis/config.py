@@ -58,6 +58,11 @@ EMBARGO_SESSIONS = 7           # extra gap between last training label and predi
 TRAIN_YEARS = 3
 MIN_TRAIN_ROWS = 20_000
 TOP_N = 5
+# Avoid list: the day's lowest-ranked stocks. In the Nov 2026 250-session
+# simulation the bottom 5 trailed BIST100 by 1.8% over 5 days from the next
+# open (t -5.4 on non-overlapping days), the model's most reliable signal.
+BOTTOM_N = 5
+MIN_NAMES_FOR_BOTTOM = 20      # below this a "bottom" is not a meaningful ranking
 COST_BPS = 20.0                # round-trip cost charged once per pick
 EXAM_SESSIONS = 60
 REFIT_EVERY = 5
