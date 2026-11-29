@@ -47,7 +47,7 @@ LIVE_FILLED = {
 }
 SIMULATED = {
     "kind": "simulated",
-    "top5_net_of_cost": {"days": 245, "mean_top_excess": 0.0004, "mean_rank_ic": 0.078, "hit_rate": 0.469},
+    "top_net_of_cost": {"days": 245, "mean_top_excess": 0.0004, "mean_rank_ic": 0.078, "hit_rate": 0.469},
 }
 
 
@@ -231,14 +231,14 @@ def test_message_lists_the_bottom_of_the_ranking_when_present():
 
 
 def test_unproven_line_adds_the_quintile_spread_when_known():
-    simulated = {"top5_net_of_cost": {**SIMULATED["top5_net_of_cost"], "mean_quintile_spread": 0.0095}}
+    simulated = {"top_net_of_cost": {**SIMULATED["top_net_of_cost"], "mean_quintile_spread": 0.0095}}
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, simulated)
     assert "en kötü beşte birliği ortalama %+0,95 geçti" in text
     assert "beşte bir" not in format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
 
 
 def test_unproven_line_does_not_praise_a_failed_ranking():
-    simulated = {"top5_net_of_cost": {**SIMULATED["top5_net_of_cost"], "mean_quintile_spread": -0.003}}
+    simulated = {"top_net_of_cost": {**SIMULATED["top_net_of_cost"], "mean_quintile_spread": -0.003}}
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, simulated)
     assert "daha tutarlı" not in text and "geçti" not in text.split("Model henüz")[1].split("Canlı")[0][-80:]
     assert "Sıralamanın geneli de işe yaramadı" in text and "%-0,30" in text

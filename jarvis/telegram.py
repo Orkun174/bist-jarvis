@@ -7,6 +7,7 @@ from typing import Callable
 import pandas as pd
 import requests
 
+from jarvis.config import TOP_N
 from jarvis.news import sentiment_word
 
 TELEGRAM_LIMIT = 4096
@@ -98,10 +99,11 @@ def _mark(check: dict | None) -> str:
 
 
 def _unproven_line(simulated: dict | None) -> str:
-    net = (simulated or {}).get("top5_net_of_cost") or {}
+    simulated = simulated or {}
+    net = simulated.get("top_net_of_cost") or simulated.get("top5_net_of_cost") or {}
     if net.get("days") and net.get("mean_top_excess") is not None:
         text = (
-            "⚠️ Model henüz kanıtlanmadı. Simülasyonda ilk 5 seçim "
+            f"⚠️ Model henüz kanıtlanmadı. Simülasyonda ilk {TOP_N} seçim "
             f"{net['days']} seans boyunca 5 günde endekse göre ortalama "
             f"{_percent(net['mean_top_excess'])} getirdi (maliyet düşülmüş); "
             f"kazanan gün oranı {_percent(net['hit_rate'], 0, signed=False)}."
@@ -191,7 +193,7 @@ def format_message(
     health = (model.get("checks") or {}).get("health") or {}
     recommendations = daily.get("recommendations") or []
     if recommendations:
-        lines.append("Model sıralaması (ilk 5):")
+        lines.append(f"Model sıralaması (ilk {len(recommendations)}):")
         headlines = daily.get("news") or {}
         for item in recommendations:
             reasons = _reasons(item)

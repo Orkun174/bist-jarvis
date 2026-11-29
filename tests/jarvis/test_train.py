@@ -9,7 +9,7 @@ from jarvis.eligibility import eligibility_today
 from jarvis.exclusions import empty_exclusions
 from jarvis.features import FEATURES
 from jarvis.ledger import read_ledger
-from jarvis.config import LAG_RETRIES, LAG_WAIT_SECONDS
+from jarvis.config import LAG_RETRIES, LAG_WAIT_SECONDS, TOP_N
 from jarvis.macro import MACRO_SYMBOLS, macro_store
 from jarvis.model import Recipe, load_model
 from jarvis.store import Store
@@ -166,12 +166,12 @@ def test_failed_health_check_makes_no_recommendations(tmp_path, monkeypatch):
     assert not read_ledger(store)["recommended"].any()
 
 
-def test_healthy_model_recommends_top_five_every_day(tmp_path, monkeypatch):
+def test_healthy_model_recommends_top_n_every_day(tmp_path, monkeypatch):
     store, _ = prepare(tmp_path)
     monkeypatch.setattr(train_module, "health_check", lambda scores: {"ok": True, "mean_rank_ic": 0.1, "days": 120})
     summary = daily(tmp_path)
-    assert summary["recommendations"] == 5
-    assert int(read_ledger(store)["recommended"].sum()) == 5
+    assert summary["recommendations"] == TOP_N
+    assert int(read_ledger(store)["recommended"].sum()) == TOP_N
     daily_file = json.loads((tmp_path / "daily" / "2026-11-13.json").read_text(encoding="utf-8"))
     for item in daily_file["recommendations"]:
         assert 1 <= len(item["reasons"]) <= 2

@@ -318,7 +318,7 @@ def run_simulation(data_dir: Path | str, as_of=None, *, download: Downloader | N
     store.write_table(SIMULATED_TABLE, simulated)
     card = scorecard(simulated, session, "simulated", calendar=calendar)
     net = summarize(daily_scores(predictions))
-    card["top5_net_of_cost"] = net
+    card["top_net_of_cost"] = net
     card["recipe_id"] = recipe.recipe_id
     card["note"] = "Geçmişe dönük ileriye yürütme; gerçek işlem sonucu değildir."
     store.write_json("scorecard/simulated", _clean(card))

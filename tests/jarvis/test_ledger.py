@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from jarvis.config import OHLCV
+from jarvis.config import OHLCV, TOP_N
 from jarvis.ledger import LEDGER_COLUMNS, mature, read_ledger, record
 from jarvis.scorecard import scorecard
 from jarvis.store import Store
@@ -40,9 +40,17 @@ def test_record_ranks_and_flags_recommendations(tmp_path):
     ranks = dict(zip(ledger["ticker"], ledger["rank"]))
     assert ranks == {"BBB": 1, "DDD": 2, "AAA": 3, "EEE": 4, "FFF": 5, "CCC": 6, "GGG": 7}
     recommended = set(ledger[ledger["recommended"]]["ticker"])
-    assert recommended == {"BBB", "DDD", "AAA", "EEE", "FFF"}  # top 5 only
+    assert recommended == {"BBB", "DDD", "AAA", "EEE", "FFF", "CCC"}  # GGG is below the threshold
     assert not ledger["matured"].any()
     assert (ledger["model_id"] == "m1").all() and (ledger["threshold"] == 0.55).all()
+
+
+def test_record_recommends_top_n_only(tmp_path):
+    store = Store(tmp_path)
+    probs = {f"T{i:02d}": 0.99 - i / 100 for i in range(TOP_N + 3)}
+    record(store, DAY, predictions(probs), "m1", "r1")
+    ledger = read_ledger(store)
+    assert set(ledger[ledger["recommended"]]["ticker"]) == {f"T{i:02d}" for i in range(TOP_N)}
 
 
 def test_record_below_threshold_not_recommended(tmp_path):
