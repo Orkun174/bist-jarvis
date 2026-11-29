@@ -1,0 +1,4 @@
+v4_cs         (169s) top_excess=-0.00092 rank_ic=0.1211 spread=0.01370 hit=0.461
+v4fund_cs     (382s) top_excess=0.00229 rank_ic=0.1123 spread=0.01243 hit=0.559
+fund_only_cs  (525s) top_excess=-0.00717 rank_ic=0.0634 spread=0.00657 hit=0.355
+v4fund_cs vs v4_cs: pick_diff=-0.00127 p=0.043 ic_diff=-0.0088 p_ic=0.004 promote=False | earlier:-0.0017/-0.010 selection:+0.0016/-0.007 exam:-0.0033/-0.008

@@ -1,0 +1,8 @@
+selection until 2025-11-12 chosen: {'F_EP_Rank': 1.0, 'F_BP_Rank': 1.0, 'F_ROE_Rank': 1.0, 'F_Net_Margin_Rank': 1.0, 'Volume_Surge_Rank': -1.0, 'ATR_Normalized_Rank': -1.0, 'Volatility_20D_Rank': -1.0, 'High_252_Distance_Rank': 1.0}
+composite_all   top_excess=-0.00266 rank_ic=0.1023 spread=0.01117 hit=0.457 days=245
+composite_fund  top_excess=-0.00715 rank_ic=0.0581 spread=0.00722 hit=0.380 days=245
+composite_tech  top_excess=-0.00385 rank_ic=0.1163 spread=0.01186 hit=0.424 days=245
+champion        top_excess=0.00116 rank_ic=0.0798 spread=0.01044 hit=0.482 days=245
+verdict composite_all: overall pick_diff=0.00074 p=0.655 ic_diff=0.0225 p_ic=0.997 promote=False | earlier:-0.0059/-0.004/False selection:-0.0052/-0.004/False exam:+0.0205/+0.106/True
+verdict composite_fund: overall pick_diff=-0.00321 p=0.044 ic_diff=-0.0216 p_ic=0.015 promote=False | earlier:-0.0084/-0.038/False selection:-0.0035/-0.038/False exam:+0.0079/+0.030/True
+verdict composite_tech: overall pick_diff=0.00143 p=0.804 ic_diff=0.0365 p_ic=1.000 promote=True | earlier:-0.0038/+0.013/False selection:-0.0039/+0.010/False exam:+0.0176/+0.112/True

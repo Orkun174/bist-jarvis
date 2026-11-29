@@ -1,0 +1,17 @@
+rows 643925 statements 12931 coverage last 250: {'F_EP_Rank': 0.952, 'F_BP_Rank': 0.949, 'F_ROE_Rank': 0.949, 'F_NP_Growth_Rank': 0.951, 'F_Sales_Growth_Rank': 0.901, 'F_Net_Margin_Rank': 0.904, 'F_Leverage_Rank': 0.914, 'F_Current_Ratio_Rank': 0.915, 'F_ROA_Rank': 0.949}
+== champion+fund (741s)
+  champion             top_excess=0.0011649268981296776 rank_ic=0.07975908374814757 spread=0.01043563591761096 hit=0.4816326530612245
+  challenger           top_excess=-0.0031492457228885257 rank_ic=0.08426587855467597 spread=0.008578303990537783 hit=0.4530612244897959
+  challenger_shuffled  top_excess=-0.007740623490480838 rank_ic=0.004983888863580275 spread=0.0010791024394324513 hit=0.4122448979591837
+  overall verdict {'pick_metric': 'quintile_spread', 'pick_diff': -0.0018573319270731763, 'p_pick': 0.053, 'rank_ic_diff': 0.004506794806528419, 'p_rank_ic': 0.805, 'promote': False}
+  earlier   days=125 pick_diff=-0.0035226562624595796 rank_ic_diff=-0.006027564562210434 promote=False
+  selection days=60 pick_diff=-0.0016332314693582027 rank_ic_diff=-0.0009426685445840372 promote=False
+  exam      days=60 pick_diff=0.0013879933139335247 rank_ic_diff=0.03190284017584683 promote=False
+== v4+fund_cs (1362s)
+  champion             top_excess=0.0011649268981296776 rank_ic=0.07975908374814757 spread=0.01043563591761096 hit=0.4816326530612245
+  challenger           top_excess=0.00229384436317281 rank_ic=0.11232771652822682 spread=0.012429389942179942 hit=0.5591836734693878
+  challenger_shuffled  top_excess=-0.005668454083114465 rank_ic=-0.022034404451548438 spread=-0.002688953994793815 hit=0.40816326530612246
+  overall verdict {'pick_metric': 'quintile_spread', 'pick_diff': 0.001993754024568979, 'p_pick': 0.916, 'rank_ic_diff': 0.032568632780079244, 'p_rank_ic': 1.0, 'promote': True}
+  earlier   days=125 pick_diff=-0.001999078399552692 rank_ic_diff=0.009806185001691663 promote=False
+  selection days=60 pick_diff=0.00022436586902151653 rank_ic_diff=0.02198593394481897 promote=False
+  exam      days=60 pick_diff=0.012081543063703258 rank_ic_diff=0.09057309782031363 promote=True
