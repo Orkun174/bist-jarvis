@@ -169,6 +169,7 @@ def test_failed_health_check_makes_no_recommendations(tmp_path, monkeypatch):
 def test_healthy_model_recommends_top_five_every_day(tmp_path, monkeypatch):
     store, _ = prepare(tmp_path)
     monkeypatch.setattr(train_module, "health_check", lambda scores: {"ok": True, "mean_rank_ic": 0.1, "days": 120})
+    monkeypatch.setattr(train_module, "MIN_NAMES_FOR_BOTTOM", 6)  # the synthetic market is small
     summary = daily(tmp_path)
     assert summary["recommendations"] == 5
     assert int(read_ledger(store)["recommended"].sum()) == 5
@@ -177,6 +178,8 @@ def test_healthy_model_recommends_top_five_every_day(tmp_path, monkeypatch):
         assert 1 <= len(item["reasons"]) <= 2
         assert item["reasons"][0]["feature"] in FEATURES
         assert item["reasons"][0]["direction"] in ("up", "down")
+    assert daily_file["bottom"], "the avoid list should be filled on a healthy day"
+    assert all(1 <= len(item["reasons"]) <= 2 for item in daily_file["bottom"])
 
 
 def test_drift_failure_keeps_old_weights(tmp_path, monkeypatch):

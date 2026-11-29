@@ -1,4 +1,9 @@
-"""The daily Telegram message: what the model ranked, and how far to trust it."""
+"""The daily Telegram message: what the model ranked, and how far to trust it.
+
+The model's proven strength is the bottom of its ranking, so the message leads
+with the avoid list; the top of the ranking is a watchlist to check by hand,
+not a buy signal.
+"""
 
 from __future__ import annotations
 
@@ -101,7 +106,7 @@ def _unproven_line(simulated: dict | None) -> str:
     net = (simulated or {}).get("top5_net_of_cost") or {}
     if net.get("days") and net.get("mean_top_excess") is not None:
         text = (
-            "⚠️ Model henüz kanıtlanmadı. Simülasyonda ilk 5 seçim "
+            "⚠️ İzleme listesi kanıtlanmadı. Simülasyonda ilk 5 seçim "
             f"{net['days']} seans boyunca 5 günde endekse göre ortalama "
             f"{_percent(net['mean_top_excess'])} getirdi (maliyet düşülmüş); "
             f"kazanan gün oranı {_percent(net['hit_rate'], 0, signed=False)}."
@@ -118,15 +123,48 @@ def _unproven_line(simulated: dict | None) -> str:
                 f"beşte birlikten ortalama {_percent(spread)} farklı getirdi."
             )
         return text
-    return "⚠️ Model henüz kanıtlanmadı; canlı karne birikene kadar bu sıralama deneme amaçlıdır."
+    return "⚠️ İzleme listesi kanıtlanmadı; canlı karne birikene kadar deneme amaçlıdır."
+
+
+def _avoid_line(simulated: dict | None, live: dict | None) -> str:
+    """Track record of the avoid list: simulated, then live once graded."""
+    parts = []
+    sim = ((simulated or {}).get("windows") or {}).get("all") or {}
+    if sim.get("avoid_count") and sim.get("avoid_hit_rate") is not None:
+        parts.append(
+            f"Simülasyonda bu listeye giren {_thousands(sim['avoid_count'])} hisseden endeksin "
+            f"gerisinde kalan oranı {_percent(sim['avoid_hit_rate'], 0, signed=False)} "
+            f"(5 günde ortalama {_percent(sim['avoid_mean_excess'])})."
+        )
+    window = ((live or {}).get("windows") or {}).get("60") or {}
+    if window.get("avoid_count") and window.get("avoid_hit_rate") is not None:
+        parts.append(
+            f"Canlı (son 60 seans): {window['avoid_count']} hisse · "
+            f"endeksin gerisinde kalan {_percent(window['avoid_hit_rate'], 0, signed=False)} · "
+            f"ort. {_percent(window['avoid_mean_excess'])}"
+        )
+    else:
+        parts.append("Canlı karnesi: henüz notlanan yok.")
+    return " ".join(parts)
+
+
+def _ranked_lines(items: list[dict], headlines: dict) -> list[str]:
+    lines = []
+    for item in items:
+        reasons = _reasons(item)
+        lines.append(f"{item['rank']}. {item['ticker']}" + (f" — {reasons}" if reasons else ""))
+        mood = _news_line(headlines.get(item["ticker"]))
+        if mood:
+            lines.append(f"   {mood}")
+    return lines
 
 
 def _live_line(live: dict | None) -> str:
     window = ((live or {}).get("windows") or {}).get("60") or {}
     if not window.get("recommendations"):
-        return "Canlı karne: henüz notlanan tahmin yok (tahminler 5 işlem günü sonra notlanır)."
+        return "İzleme listesi canlı karnesi: henüz notlanan yok (5 işlem günü sonra notlanır)."
     return (
-        f"Canlı karne (son 60 seans): {window['recommendations']} öneri · "
+        f"İzleme listesi canlı karnesi (son 60 seans): {window['recommendations']} hisse · "
         f"isabet {_percent(window['hit_rate'], 0, signed=False)} · "
         f"ort. fazla getiri {_percent(window['mean_excess'])}"
     )
@@ -190,26 +228,24 @@ def format_message(
     model = daily.get("model") or {}
     health = (model.get("checks") or {}).get("health") or {}
     recommendations = daily.get("recommendations") or []
+    bottom = daily.get("bottom") or []
+    headlines = daily.get("news") or {}
+    if bottom:
+        lines.append(f"🚫 Uzak durulacaklar (modelin en zayıf gördüğü {len(bottom)} hisse):")
+        lines += _ranked_lines(bottom, headlines)
+        lines += [_avoid_line(simulated, live), ""]
     if recommendations:
-        lines.append("Model sıralaması (ilk 5):")
-        headlines = daily.get("news") or {}
-        for item in recommendations:
-            reasons = _reasons(item)
-            lines.append(f"{item['rank']}. {item['ticker']}" + (f" — {reasons}" if reasons else ""))
-            mood = _news_line(headlines.get(item["ticker"]))
-            if mood:
-                lines.append(f"   {mood}")
+        lines.append(f"👀 İzleme listesi (grafiğe bakılacak {len(recommendations)} aday, al sinyali değil):")
+        lines += _ranked_lines(recommendations, headlines)
+    if bottom or recommendations:
         lines.append("(lehine/aleyhine: modelin sıralamasını en çok etkileyen etkenler)")
-        if any(_news_line(headlines.get(item["ticker"])) for item in recommendations):
+        if any(_news_line(headlines.get(item["ticker"])) for item in bottom + recommendations):
             lines.append("(haber: son başlıkların Türkçe BERT ile duygu skoru, −1 ile +1; "
                          "modelin sırasına katılmaz)")
-        bottom = [item["ticker"] for item in daily.get("bottom") or []]
-        if bottom:
-            lines += ["", "Sıralamanın sonu (modelin en zayıf gördükleri): " + ", ".join(bottom)]
     elif health.get("ok") is False:
-        lines.append("Bugün öneri yok: model sağlık kontrolünü geçemedi.")
+        lines.append("Bugün liste yok: model sağlık kontrolünü geçemedi.")
     else:
-        lines.append("Bugün öneri yok.")
+        lines.append("Bugün liste yok.")
 
     lines += ["", _unproven_line(simulated), _live_line(live), ""]
     lines += _model_lines(model)

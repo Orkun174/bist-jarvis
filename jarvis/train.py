@@ -21,8 +21,8 @@ import pandas as pd
 
 from jarvis.calendar import last_completed_session
 from jarvis.config import (
-    EXAM_SESSIONS, HEALTH_SESSIONS, HORIZON, LAG_RETRIES, LAG_WAIT_SECONDS, MIN_TRAIN_ROWS,
-    SIM_SESSIONS,
+    BOTTOM_N, EXAM_SESSIONS, HEALTH_SESSIONS, HORIZON, LAG_RETRIES, LAG_WAIT_SECONDS,
+    MIN_NAMES_FOR_BOTTOM, MIN_TRAIN_ROWS, SIM_SESSIONS,
 )
 from jarvis.dataset import build_rows, prediction_slice, training_slice
 from jarvis.features import FEATURE_SETS, feature_set_name
@@ -42,8 +42,6 @@ from jarvis.walkforward import walk_forward
 LOG = logging.getLogger("jarvis.train")
 SIMULATED_TABLE = "ledger/simulated"
 VIX_MAX_AGE = pd.Timedelta(days=7)
-BOTTOM_N = 5
-MIN_NAMES_FOR_BOTTOM = 20
 
 
 # -- shared loading ---------------------------------------------------------
@@ -232,23 +230,24 @@ def run_daily(
         todays = todays[todays["date"] == session]
         as_item = lambda row: {"ticker": row.ticker, "prob": round(float(row.prob), 4), "rank": int(row.rank)}
         recommendations = [as_item(row) for row in todays[todays["recommended"]].itertuples()]
-        if recommendations:
-            picked = today_rows.set_index("ticker").loc[[item["ticker"] for item in recommendations]]
+        top = [as_item(row) for row in todays.head(10).itertuples()]
+        # The lowest ranks, worst first: in simulation this end of the ranking was
+        # the model's most reliable. Only with a healthy model and a real ranking.
+        if checks["health"]["ok"] and len(todays) >= MIN_NAMES_FOR_BOTTOM:
+            bottom = [as_item(row) for row in todays.tail(BOTTOM_N).iloc[::-1].itertuples()]
+        named = recommendations + bottom
+        if named:
+            picked = today_rows.set_index("ticker").loc[[item["ticker"] for item in named]]
             # Macro features are the same for every stock today, and the eligible
-            # stocks share much of their profile; name what sets each pick apart.
+            # stocks share much of their profile; name what sets each stock apart.
             stock_specific = tuple(
                 name for name in active_recipe.features if not name.startswith("macro_")
             )
             explained = explain(
                 model, active_recipe, picked, only=stock_specific, reference=today_rows
             )
-            for item, reasons in zip(recommendations, explained):
+            for item, reasons in zip(named, explained):
                 item["reasons"] = reasons
-        top = [as_item(row) for row in todays.head(10).itertuples()]
-        # The lowest ranks, worst first: in simulation this end of the ranking was
-        # the model's most reliable. Only with a healthy model and a real ranking.
-        if checks["health"]["ok"] and len(todays) >= MIN_NAMES_FOR_BOTTOM:
-            bottom = [as_item(row) for row in todays.tail(BOTTOM_N).iloc[::-1].itertuples()]
 
     model_info = {
         "model_id": active[2].get("model_id") if active else None,

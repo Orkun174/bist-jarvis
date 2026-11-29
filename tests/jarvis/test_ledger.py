@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from jarvis.config import OHLCV
+from jarvis.config import BOTTOM_N, OHLCV
 from jarvis.ledger import LEDGER_COLUMNS, mature, read_ledger, record
 from jarvis.scorecard import scorecard
 from jarvis.store import Store
@@ -149,6 +149,27 @@ def test_scorecard_empty_ledger():
         assert window == {
             "recommendations": 0, "hit_rate": None, "mean_excess": None,
             "mean_rank_ic": None, "days": 0,
+            "avoid_count": 0, "avoid_hit_rate": None, "avoid_mean_excess": None,
         }
     assert all(b["count"] == 0 and b["hit_rate"] is None for b in card["calibration"])
     assert not np.isnan(card["pending"])
+
+
+def test_scorecard_grades_the_avoid_list(tmp_path):
+    rows = []
+    for rank in range(1, 26):  # 25 names; the bottom BOTTOM_N trail the index
+        rows.append({"date": DAY, "ticker": f"T{rank:02d}", "prob": 1 - rank / 100, "rank": rank,
+                     "recommended": rank <= 5, "matured": True,
+                     "fwd_excess": -0.02 if rank > 25 - BOTTOM_N else 0.01})
+    ledger = pd.DataFrame(rows).reindex(columns=LEDGER_COLUMNS)
+    ledger["matured"] = True
+    window = scorecard(ledger, EXIT, "live")["windows"]["all"]
+    assert window["avoid_count"] == BOTTOM_N
+    assert window["avoid_hit_rate"] == 1.0 and window["avoid_mean_excess"] == pytest.approx(-0.02)
+
+
+def test_scorecard_skips_the_avoid_list_on_unhealthy_days():
+    rows = [{"date": DAY, "ticker": f"T{rank:02d}", "prob": 0.5, "rank": rank, "recommended": False,
+             "matured": True, "fwd_excess": -0.01} for rank in range(1, 26)]
+    ledger = pd.DataFrame(rows).reindex(columns=LEDGER_COLUMNS)
+    assert scorecard(ledger, EXIT, "live")["windows"]["all"]["avoid_count"] == 0
