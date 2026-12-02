@@ -1,0 +1,245 @@
+{
+  "bottom": [
+    {
+      "prob": 0.4572,
+      "rank": 83,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "HEKTS"
+    },
+    {
+      "prob": 0.4819,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "SASA"
+    },
+    {
+      "prob": 0.5094,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "FONET"
+    },
+    {
+      "prob": 0.5112,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Volume_Surge"
+        }
+      ],
+      "ticker": "ALTNY"
+    },
+    {
+      "prob": 0.5137,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TUKAS"
+    }
+  ],
+  "eligible": 83,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.009539
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.8900549934931362
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.09334921471044151,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126743
+      }
+    },
+    "model_id": "2026-12-02-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.6139,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.6061,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "MGROS"
+    },
+    {
+      "prob": 0.6047,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.6028,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "KCHOL"
+    },
+    {
+      "prob": 0.5962,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ENERY"
+    }
+  ],
+  "scorecard_live": {
+    "avoid_count": 25,
+    "avoid_hit_rate": 0.72,
+    "avoid_mean_excess": -0.011992140647509739,
+    "days": 5,
+    "hit_rate": 0.32,
+    "mean_excess": -0.01654353120212429,
+    "mean_rank_ic": -0.009864637581868074,
+    "recommendations": 25
+  },
+  "session": "2026-12-02",
+  "top": [
+    {
+      "prob": 0.6139,
+      "rank": 1,
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.6061,
+      "rank": 2,
+      "ticker": "MGROS"
+    },
+    {
+      "prob": 0.6047,
+      "rank": 3,
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.6028,
+      "rank": 4,
+      "ticker": "KCHOL"
+    },
+    {
+      "prob": 0.5962,
+      "rank": 5,
+      "ticker": "ENERY"
+    },
+    {
+      "prob": 0.5931,
+      "rank": 6,
+      "ticker": "SOKM"
+    },
+    {
+      "prob": 0.5931,
+      "rank": 7,
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.592,
+      "rank": 8,
+      "ticker": "TAVHL"
+    },
+    {
+      "prob": 0.5907,
+      "rank": 9,
+      "ticker": "BIMAS"
+    },
+    {
+      "prob": 0.5858,
+      "rank": 10,
+      "ticker": "MPARK"
+    }
+  ]
+}

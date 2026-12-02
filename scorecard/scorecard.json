@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "calibration": [
     {
       "bucket": "0.50-0.55",
-      "count": 0,
-      "hit_rate": null
+      "count": 6,
+      "hit_rate": 0.3333333333333333
     },
     {
       "bucket": "0.55-0.60",
@@ -18,37 +18,37 @@
     }
   ],
   "kind": "live",
-  "pending": 423,
+  "pending": 253,
   "windows": {
     "20": {
-      "avoid_count": 15,
-      "avoid_hit_rate": 0.7333333333333333,
-      "avoid_mean_excess": 0.0006035318315174306,
-      "days": 3,
-      "hit_rate": 0.4,
-      "mean_excess": -0.011364911052552603,
-      "mean_rank_ic": 0.10065454073760687,
-      "recommendations": 15
+      "avoid_count": 25,
+      "avoid_hit_rate": 0.72,
+      "avoid_mean_excess": -0.011992140647509739,
+      "days": 5,
+      "hit_rate": 0.32,
+      "mean_excess": -0.01654353120212429,
+      "mean_rank_ic": -0.009864637581868074,
+      "recommendations": 25
     },
     "60": {
-      "avoid_count": 15,
-      "avoid_hit_rate": 0.7333333333333333,
-      "avoid_mean_excess": 0.0006035318315174306,
-      "days": 3,
-      "hit_rate": 0.4,
-      "mean_excess": -0.011364911052552603,
-      "mean_rank_ic": 0.10065454073760687,
-      "recommendations": 15
+      "avoid_count": 25,
+      "avoid_hit_rate": 0.72,
+      "avoid_mean_excess": -0.011992140647509739,
+      "days": 5,
+      "hit_rate": 0.32,
+      "mean_excess": -0.01654353120212429,
+      "mean_rank_ic": -0.009864637581868074,
+      "recommendations": 25
     },
     "all": {
-      "avoid_count": 15,
-      "avoid_hit_rate": 0.7333333333333333,
-      "avoid_mean_excess": 0.0006035318315174306,
-      "days": 3,
-      "hit_rate": 0.4,
-      "mean_excess": -0.011364911052552603,
-      "mean_rank_ic": 0.10065454073760687,
-      "recommendations": 15
+      "avoid_count": 25,
+      "avoid_hit_rate": 0.72,
+      "avoid_mean_excess": -0.011992140647509739,
+      "days": 5,
+      "hit_rate": 0.32,
+      "mean_excess": -0.01654353120212429,
+      "mean_rank_ic": -0.009864637581868074,
+      "recommendations": 25
     }
   }
 }
