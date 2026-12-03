@@ -1,0 +1,245 @@
+{
+  "bottom": [
+    {
+      "prob": 0.4929,
+      "rank": 83,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "INDES"
+    },
+    {
+      "prob": 0.5029,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "BRYAT"
+    },
+    {
+      "prob": 0.521,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "FONET"
+    },
+    {
+      "prob": 0.5222,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ARCLK"
+    },
+    {
+      "prob": 0.5248,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "AKFYE"
+    }
+  ],
+  "eligible": 83,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.011129
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.783279459300617
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.08645458601717718,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126834
+      }
+    },
+    "model_id": "2026-12-03-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.653,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "KCHOL"
+    },
+    {
+      "prob": 0.6528,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.6155,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.6143,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ALARK"
+    },
+    {
+      "prob": 0.6125,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "ISCTR"
+    }
+  ],
+  "scorecard_live": {
+    "avoid_count": 30,
+    "avoid_hit_rate": 0.7333333333333333,
+    "avoid_mean_excess": -0.01531593178875328,
+    "days": 6,
+    "hit_rate": 0.26666666666666666,
+    "mean_excess": -0.01776070955498284,
+    "mean_rank_ic": -1.911121529850346e-05,
+    "recommendations": 30
+  },
+  "session": "2026-12-03",
+  "top": [
+    {
+      "prob": 0.653,
+      "rank": 1,
+      "ticker": "KCHOL"
+    },
+    {
+      "prob": 0.6528,
+      "rank": 2,
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.6155,
+      "rank": 3,
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.6143,
+      "rank": 4,
+      "ticker": "ALARK"
+    },
+    {
+      "prob": 0.6125,
+      "rank": 5,
+      "ticker": "ISCTR"
+    },
+    {
+      "prob": 0.6118,
+      "rank": 6,
+      "ticker": "BIMAS"
+    },
+    {
+      "prob": 0.6105,
+      "rank": 7,
+      "ticker": "ENKAI"
+    },
+    {
+      "prob": 0.6092,
+      "rank": 8,
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.6067,
+      "rank": 9,
+      "ticker": "BRSAN"
+    },
+    {
+      "prob": 0.6052,
+      "rank": 10,
+      "ticker": "TSKB"
+    }
+  ]
+}
