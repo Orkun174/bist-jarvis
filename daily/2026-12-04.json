@@ -1,0 +1,38 @@
+{
+  "bottom": [],
+  "eligible": 0,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": false,
+        "quarantine_ratio": 0.993641
+      },
+      "health": {
+        "days": 119,
+        "mean_rank_ic": 0.08714607058254767,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126926
+      }
+    },
+    "model_id": "2026-12-03-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": false,
+    "weights_changed": false
+  },
+  "recommendations": [],
+  "scorecard_live": {
+    "avoid_count": 30,
+    "avoid_hit_rate": 0.7333333333333333,
+    "avoid_mean_excess": -0.01531593178875328,
+    "days": 6,
+    "hit_rate": 0.26666666666666666,
+    "mean_excess": -0.01776070955498284,
+    "mean_rank_ic": -1.911121529850346e-05,
+    "recommendations": 30
+  },
+  "session": "2026-12-04",
+  "top": []
+}
