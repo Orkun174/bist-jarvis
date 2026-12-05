@@ -1,15 +1,95 @@
 {
-  "bottom": [],
-  "eligible": 0,
+  "bottom": [
+    {
+      "prob": 0.3056,
+      "rank": 83,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "INDES"
+    },
+    {
+      "prob": 0.3141,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "HUNER"
+    },
+    {
+      "prob": 0.3278,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "EGGUB"
+    },
+    {
+      "prob": 0.3284,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA20_Distance"
+        }
+      ],
+      "ticker": "CANTE"
+    },
+    {
+      "prob": 0.3302,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "AKFYE"
+    }
+  ],
+  "eligible": 83,
   "model": {
     "checks": {
       "data": {
-        "ok": false,
-        "quarantine_ratio": 0.993641
+        "ok": true,
+        "quarantine_ratio": 0.009539
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.8456404013265605
       },
       "health": {
-        "days": 119,
-        "mean_rank_ic": 0.08714607058254767,
+        "days": 120,
+        "mean_rank_ic": 0.08567536276038185,
         "ok": true
       },
       "rows": {
@@ -17,22 +97,149 @@
         "train_rows": 126926
       }
     },
-    "model_id": "2026-12-03-001bde800d",
+    "model_id": "2026-12-04-001bde800d",
     "recipe_id": "001bde800d",
-    "retrained": false,
-    "weights_changed": false
+    "retrained": true,
+    "weights_changed": true
   },
-  "recommendations": [],
+  "recommendations": [
+    {
+      "prob": 0.4273,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "BIMAS"
+    },
+    {
+      "prob": 0.4249,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "KCHOL"
+    },
+    {
+      "prob": 0.4193,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.4192,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "RGYAS"
+    },
+    {
+      "prob": 0.4186,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TCELL"
+    }
+  ],
   "scorecard_live": {
-    "avoid_count": 30,
-    "avoid_hit_rate": 0.7333333333333333,
-    "avoid_mean_excess": -0.01531593178875328,
-    "days": 6,
-    "hit_rate": 0.26666666666666666,
-    "mean_excess": -0.01776070955498284,
-    "mean_rank_ic": -1.911121529850346e-05,
-    "recommendations": 30
+    "avoid_count": 35,
+    "avoid_hit_rate": 0.6857142857142857,
+    "avoid_mean_excess": -0.011220705145125348,
+    "days": 7,
+    "hit_rate": 0.2571428571428571,
+    "mean_excess": -0.02127738567825843,
+    "mean_rank_ic": -0.014371593357989671,
+    "recommendations": 35
   },
   "session": "2026-12-04",
-  "top": []
+  "top": [
+    {
+      "prob": 0.4273,
+      "rank": 1,
+      "ticker": "BIMAS"
+    },
+    {
+      "prob": 0.4249,
+      "rank": 2,
+      "ticker": "KCHOL"
+    },
+    {
+      "prob": 0.4193,
+      "rank": 3,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.4192,
+      "rank": 4,
+      "ticker": "RGYAS"
+    },
+    {
+      "prob": 0.4186,
+      "rank": 5,
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.4115,
+      "rank": 6,
+      "ticker": "ENERY"
+    },
+    {
+      "prob": 0.4029,
+      "rank": 7,
+      "ticker": "CIMSA"
+    },
+    {
+      "prob": 0.401,
+      "rank": 8,
+      "ticker": "SOKM"
+    },
+    {
+      "prob": 0.4002,
+      "rank": 9,
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.3984,
+      "rank": 10,
+      "ticker": "ANHYT"
+    }
+  ]
 }
