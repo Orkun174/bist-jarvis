@@ -1,0 +1,245 @@
+{
+  "bottom": [
+    {
+      "prob": 0.3139,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TUKAS"
+    },
+    {
+      "prob": 0.3864,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "INDES"
+    },
+    {
+      "prob": 0.3872,
+      "rank": 78,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "ALARK"
+    },
+    {
+      "prob": 0.3994,
+      "rank": 77,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "TRENJ"
+    },
+    {
+      "prob": 0.4014,
+      "rank": 76,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "SISE"
+    }
+  ],
+  "eligible": 80,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.009539
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.8772151898734177
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.07694061107874685,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126800
+      }
+    },
+    "model_id": "2026-12-08-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.5093,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.5043,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "CCOLA"
+    },
+    {
+      "prob": 0.4999,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ENERY"
+    },
+    {
+      "prob": 0.497,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.4932,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TRGYO"
+    }
+  ],
+  "scorecard_live": {
+    "avoid_count": 40,
+    "avoid_hit_rate": 0.675,
+    "avoid_mean_excess": -0.012595886492061384,
+    "days": 8,
+    "hit_rate": 0.275,
+    "mean_excess": -0.020723357741585773,
+    "mean_rank_ic": -0.0026100738227453693,
+    "recommendations": 40
+  },
+  "session": "2026-12-08",
+  "top": [
+    {
+      "prob": 0.5093,
+      "rank": 1,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.5043,
+      "rank": 2,
+      "ticker": "CCOLA"
+    },
+    {
+      "prob": 0.4999,
+      "rank": 3,
+      "ticker": "ENERY"
+    },
+    {
+      "prob": 0.497,
+      "rank": 4,
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.4932,
+      "rank": 5,
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.4927,
+      "rank": 6,
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.4914,
+      "rank": 7,
+      "ticker": "TABGD"
+    },
+    {
+      "prob": 0.4849,
+      "rank": 8,
+      "ticker": "OTKAR"
+    },
+    {
+      "prob": 0.4831,
+      "rank": 9,
+      "ticker": "MPARK"
+    },
+    {
+      "prob": 0.4829,
+      "rank": 10,
+      "ticker": "TSPOR"
+    }
+  ]
+}
