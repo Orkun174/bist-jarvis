@@ -1,0 +1,47 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 81,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "ISKUR"
+  ],
+  "quarantine_ratio": 0.009539,
+  "quarantined": {
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "FLAP": [
+      "suspect_jump"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "PKART": [
+      "suspect_jump"
+    ],
+    "TRHOL": [
+      "stale"
+    ]
+  },
+  "reasons": {
+    "eligible": 81,
+    "erratic": 53,
+    "excluded:vbts": 45,
+    "excluded:watchlist_market": 41,
+    "limit_moves": 6,
+    "low_liquidity": 364,
+    "quarantined": 6,
+    "short_history": 33
+  },
+  "session": "2026-12-09",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true
+}
