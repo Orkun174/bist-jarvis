@@ -3,52 +3,52 @@
   "calibration": [
     {
       "bucket": "0.50-0.55",
-      "count": 153,
-      "hit_rate": 0.3333333333333333
+      "count": 173,
+      "hit_rate": 0.3352601156069364
     },
     {
       "bucket": "0.55-0.60",
-      "count": 78,
-      "hit_rate": 0.32051282051282054
+      "count": 128,
+      "hit_rate": 0.328125
     },
     {
       "bucket": "0.60+",
-      "count": 45,
-      "hit_rate": 0.35555555555555557
+      "count": 57,
+      "hit_rate": 0.2982456140350877
     }
   ],
   "kind": "live",
-  "pending": 409,
+  "pending": 326,
   "windows": {
     "20": {
-      "avoid_count": 45,
-      "avoid_hit_rate": 0.6444444444444445,
-      "avoid_mean_excess": -0.011175174822748855,
-      "days": 9,
-      "hit_rate": 0.28888888888888886,
-      "mean_excess": -0.019463598801585005,
-      "mean_rank_ic": -0.009472951262671775,
-      "recommendations": 45
+      "avoid_count": 50,
+      "avoid_hit_rate": 0.62,
+      "avoid_mean_excess": -0.009561219698665106,
+      "days": 10,
+      "hit_rate": 0.26,
+      "mean_excess": -0.02060386833359963,
+      "mean_rank_ic": -0.011476833668833968,
+      "recommendations": 50
     },
     "60": {
-      "avoid_count": 45,
-      "avoid_hit_rate": 0.6444444444444445,
-      "avoid_mean_excess": -0.011175174822748855,
-      "days": 9,
-      "hit_rate": 0.28888888888888886,
-      "mean_excess": -0.019463598801585005,
-      "mean_rank_ic": -0.009472951262671775,
-      "recommendations": 45
+      "avoid_count": 50,
+      "avoid_hit_rate": 0.62,
+      "avoid_mean_excess": -0.009561219698665106,
+      "days": 10,
+      "hit_rate": 0.26,
+      "mean_excess": -0.02060386833359963,
+      "mean_rank_ic": -0.011476833668833968,
+      "recommendations": 50
     },
     "all": {
-      "avoid_count": 45,
-      "avoid_hit_rate": 0.6444444444444445,
-      "avoid_mean_excess": -0.011175174822748855,
-      "days": 9,
-      "hit_rate": 0.28888888888888886,
-      "mean_excess": -0.019463598801585005,
-      "mean_rank_ic": -0.009472951262671775,
-      "recommendations": 45
+      "avoid_count": 50,
+      "avoid_hit_rate": 0.62,
+      "avoid_mean_excess": -0.009561219698665106,
+      "days": 10,
+      "hit_rate": 0.26,
+      "mean_excess": -0.02060386833359963,
+      "mean_rank_ic": -0.011476833668833968,
+      "recommendations": 50
     }
   }
 }
