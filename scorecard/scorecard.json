@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "calibration": [
     {
       "bucket": "0.50-0.55",
@@ -18,7 +18,7 @@
     }
   ],
   "kind": "live",
-  "pending": 326,
+  "pending": 405,
   "windows": {
     "20": {
       "avoid_count": 50,
