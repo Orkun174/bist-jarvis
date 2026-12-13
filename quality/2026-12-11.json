@@ -40,9 +40,9 @@
   "reasons": {
     "eligible": 78,
     "erratic": 50,
-    "excluded:vbts": 47,
+    "excluded:vbts": 48,
     "excluded:watchlist_market": 41,
-    "limit_moves": 4,
+    "limit_moves": 3,
     "low_liquidity": 368,
     "quarantined": 8,
     "short_history": 33

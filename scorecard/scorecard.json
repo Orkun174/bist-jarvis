@@ -18,9 +18,11 @@
     }
   ],
   "kind": "live",
-  "pending": 322,
+  "pending": 400,
   "windows": {
     "20": {
+      "all_mean_excess": -0.010993893674005285,
+      "all_trailed_rate": 0.6239809625664245,
       "avoid_count": 55,
       "avoid_hit_rate": 0.6181818181818182,
       "avoid_mean_excess": -0.009115658842662482,
@@ -31,6 +33,8 @@
       "recommendations": 55
     },
     "60": {
+      "all_mean_excess": -0.010993893674005285,
+      "all_trailed_rate": 0.6239809625664245,
       "avoid_count": 55,
       "avoid_hit_rate": 0.6181818181818182,
       "avoid_mean_excess": -0.009115658842662482,
@@ -41,6 +45,8 @@
       "recommendations": 55
     },
     "all": {
+      "all_mean_excess": -0.010993893674005285,
+      "all_trailed_rate": 0.6239809625664245,
       "avoid_count": 55,
       "avoid_hit_rate": 0.6181818181818182,
       "avoid_mean_excess": -0.009115658842662482,

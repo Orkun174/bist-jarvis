@@ -85,7 +85,7 @@
       },
       "drift": {
         "ok": true,
-        "rank_corr": 0.9295067559636219
+        "rank_corr": 1.0
       },
       "health": {
         "days": 120,
@@ -180,6 +180,8 @@
     }
   ],
   "scorecard_live": {
+    "all_mean_excess": -0.010993893674005285,
+    "all_trailed_rate": 0.6239809625664245,
     "avoid_count": 55,
     "avoid_hit_rate": 0.6181818181818182,
     "avoid_mean_excess": -0.009115658842662482,
