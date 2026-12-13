@@ -1,0 +1,8 @@
+champion        top5 net +0.19%  ic 0.0721  spread 0.88%  bottom5 -1.76%  hit 0.50 (219s)
+champion+chart  top5 net +0.19%  ic 0.0839  spread 1.01%  bottom5 -1.90%  hit 0.52 (504s)
+v4_cs           top5 net +0.01%  ic 0.1205  spread 1.34%  bottom5 -2.85%  hit 0.49 (719s)
+v4+chart        top5 net +0.11%  ic 0.1211  spread 1.32%  bottom5 -2.04%  hit 0.50 (1010s)
+chart_only      top5 net -0.06%  ic 0.0876  spread 1.11%  bottom5 -0.91%  hit 0.49 (1201s)
+champion+chart vs champion: spread +0.13pp ic +0.0119 promote=True | independent-day t: {'quintile_spread': 1.61, 'rank_ic': 0.79, 'top_excess': 0.67, 'bottom_excess': -0.86} | earlier:+0.15pp/+0.006 selection:+0.08pp/+0.017 exam:+0.14pp/+0.018
+v4+chart vs v4_cs: spread -0.02pp ic +0.0006 promote=False | independent-day t: {'quintile_spread': 0.66, 'rank_ic': 1.73, 'top_excess': 1.51, 'bottom_excess': 1.17} | earlier:-0.07pp/+0.002 selection:+0.15pp/-0.002 exam:-0.08pp/+0.001
+v4+chart vs champion: spread +0.44pp ic +0.0490 promote=True | independent-day t: {'quintile_spread': 1.44, 'rank_ic': 3.11, 'top_excess': 1.0, 'bottom_excess': -0.24} | earlier:-0.01pp/+0.024 selection:+0.24pp/+0.046 exam:+1.59pp/+0.104

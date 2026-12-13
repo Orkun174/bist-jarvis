@@ -39,12 +39,37 @@ FEATURE_LABELS = {
     "Volume_Trend": "hacim eğilimi",
     "Beta_60D": "beta",
     "Turnover_Rank": "işlem hacmi sırası",
+    "AVWAP_Distance": "AVWAP'a uzaklık",
+    "EMA5_EMA8_Gap": "EMA-5 / EMA-8",
+    "EMA5_EMA13_Gap": "EMA-5 / EMA-13",
+    "EMA9_EMA21_Gap": "EMA-9 / EMA-21",
+    "Bollinger_Position": "Bollinger bandındaki yeri",
+    "SMA50_Distance": "SMA-50'ye uzaklık",
+    "Supertrend": "Supertrend",
+    "Cloud_Position": "Ichimoku bulutu",
+    "Weekly_KAMA_SMA50_Gap": "haftalık KAMA-10 / SMA-50",
+    "Weekly_RSI": "haftalık RSI",
+    "Weekly_MACD_V": "haftalık MACD-V",
+    "Weekly_EMA9_EMA21_Gap": "haftalık EMA-9 / EMA-21",
 }
 MACRO_LABELS = {
     "USDTRY": "dolar/TL", "BRENT": "Brent petrol", "GOLD": "altın", "SP500": "S&P 500",
     "VIX": "VIX", "BIST100": "BIST 100", "BISTBANK": "banka endeksi",
 }
 DISCLAIMER = "Yatırım tavsiyesi değildir."
+TIMEFRAMES = {"monthly": "Aylık", "weekly": "Haftalık", "daily": "Günlük", "four_hour": "4 saatlik"}
+SIGNALS = {
+    "daily_ema5_8": "Hazırlık, günlük EMA-5 > EMA-8",
+    "daily_ema5_13": "Artış, günlük EMA-5 > EMA-13",
+    "daily_ema9_21": "Artış, günlük EMA-9 > EMA-21",
+    "weekly_ema5_8": "Hazırlık, haftalık EMA-5 > EMA-8",
+    "weekly_ema5_13": "Artış, haftalık EMA-5 > EMA-13",
+    "weekly_ema9_21": "Artış, haftalık EMA-9 > EMA-21",
+    "weekly_kama_near": "Haftalık KAMA-10, SMA-50'ye alttan yaklaşıyor",
+}
+SIGNAL_NAMES = (6, 3, 1)       # names per signal; fewer when the message gets too long
+RECENT_CROSS_BARS = 2          # a stock's own line mentions crosses at most this old
+KAMA_NEAR = 0.05
 
 
 class TelegramError(RuntimeError):
@@ -148,11 +173,150 @@ def _avoid_line(simulated: dict | None, live: dict | None) -> str:
     return " ".join(parts)
 
 
-def _ranked_lines(items: list[dict], headlines: dict) -> list[str]:
+def _side(gap: float) -> str:
+    return "üstünde" if gap >= 0 else "altında"
+
+
+def _distance(gap: float) -> str:
+    return f"{_percent(abs(gap), 1, signed=False)} {_side(gap)}"
+
+
+def _band(position: float) -> str:
+    if position > 1:
+        return "üst bandın dışında"
+    if position < 0:
+        return "alt bandın dışında"
+    return "üst yarıda" if position >= 0.5 else "alt yarıda"
+
+
+def _trend_parts(chart: dict) -> list[str]:
+    parts = []
+    if chart.get("supertrend") is not None:
+        parts.append("Supertrend " + ("yukarı" if chart["supertrend"] > 0 else "aşağı"))
+    if chart.get("cloud") is not None:
+        parts.append({1: "bulutun üstünde", 0: "bulutun içinde", -1: "bulutun altında"}[int(chart["cloud"])])
+    return parts
+
+
+def _kama_part(chart: dict) -> str:
+    gap, previous = chart.get("kama_sma50_gap"), chart.get("kama_sma50_previous_gap")
+    if gap is None:
+        return ""
+    text = f"KAMA-10, SMA-50'nin {_distance(gap)}"
+    if previous is not None:
+        text += ", yaklaşıyor" if abs(gap) < abs(previous) else ", uzaklaşıyor"
+    return text
+
+
+def _index_lines(charts: dict | None) -> list[str]:
+    """BIST 100 from the widest time frame to the narrowest."""
+    index = (charts or {}).get("index") or {}
+    if not index:
+        return []
+    closed = charts.get("closed") or {}
+    close = f"{index['daily']['close']:,.0f}".replace(",", ".")
+    lines = [f"📊 BIST 100: {close}"]
+    for name, label in TIMEFRAMES.items():
+        chart = index.get(name)
+        if not chart:
+            continue
+        change = "" if chart.get("change") is None else _percent(chart["change"])
+        if name == "monthly" and not closed.get(name, True):
+            change += " (ay sürüyor)"
+        if name == "weekly" and not closed.get(name, True):
+            change += " (hafta sürüyor)"
+        parts = [change] * bool(change) + _trend_parts(chart)
+        if chart.get("ema5_8_gap") is not None and chart.get("ema5_13_gap") is not None:
+            over_8, over_13 = _side(chart["ema5_8_gap"]), _side(chart["ema5_13_gap"])
+            parts.append(f"EMA-5, EMA-8 ve EMA-13'ün {over_8}" if over_8 == over_13
+                         else f"EMA-5, EMA-8'in {over_8} ama EMA-13'ün {over_13}")
+        if chart.get("ema9_21_gap") is not None:
+            parts.append(f"EMA-9, EMA-21'in {_side(chart['ema9_21_gap'])}")
+        if chart.get("sma50_gap") is not None:
+            parts.append(f"SMA-50'nin {_distance(chart['sma50_gap'])}")
+        if chart.get("avwap_gap") is not None:
+            parts.append(f"AVWAP'ın {_distance(chart['avwap_gap'])}")
+        if chart.get("bollinger") is not None:
+            parts.append(f"BB {_band(chart['bollinger'])}")
+        if chart.get("kama_sma50_gap") is not None:
+            parts.append(_kama_part(chart))
+        if chart.get("rsi") is not None:
+            parts.append(f"RSI {chart['rsi']:.0f}")
+        if chart.get("macd_v") is not None:
+            parts.append(f"MACD-V {chart['macd_v']:.0f}")
+        lines.append(f"{label}: " + " · ".join(parts))
+    return lines + [""]
+
+
+def _change_parts(stock: dict) -> list[str]:
+    return [f"{days} gün {_percent(stock[key], 1)}"
+            for days, key in ((5, "change_5d"), (20, "change_20d")) if stock.get(key) is not None]
+
+
+def _avoid_chart(stock: dict | None) -> str:
+    if not stock:
+        return ""
+    parts = _change_parts(stock)
+    gap = stock["daily"].get("avwap_gap")
+    if gap is not None and gap < 0:
+        parts.append(f"AVWAP'ın {_distance(gap)}")
+    return " · ".join(parts)
+
+
+def _watch_chart(stock: dict | None) -> str:
+    if not stock:
+        return ""
+    daily, weekly = stock["daily"], stock.get("weekly") or {}
+    parts = _change_parts(stock) + _trend_parts(daily)
+    if daily.get("avwap_gap") is not None:
+        parts.append(f"AVWAP'ın {_side(daily['avwap_gap'])}")
+    bands = [f"{label} {_band(chart['bollinger'])}"
+             for label, chart in (("günlük", daily), ("4s", stock.get("four_hour") or {}))
+             if chart.get("bollinger") is not None]
+    if bands:
+        parts.append("BB " + ", ".join(bands))
+    for label, chart, unit in (("günlük", daily, "gün"), ("haftalık", weekly, "hafta")):
+        for key, text in (("ema9_21", "EMA-9, EMA-21'i"), ("ema5_13", "EMA-5, EMA-13'ü"),
+                          ("ema5_8", "EMA-5, EMA-8'i")):
+            since = chart.get(f"{key}_bars_since_up")
+            if since is not None and since <= RECENT_CROSS_BARS:
+                when = "yeni" if since == 0 else f"{since} {unit} önce"
+                parts.append(f"{label} {text} {when} yukarı kesti")
+                break  # the slowest pair that crossed says the most
+    if weekly.get("kama_sma50_gap") is not None and abs(weekly["kama_sma50_gap"]) < KAMA_NEAR:
+        parts.append("haftalık " + _kama_part(weekly))
+    return " · ".join(parts)
+
+
+def _signal_lines(charts: dict | None, avoided: set[str], most: int) -> list[str]:
+    lines, marked = [], False
+    for name, label in SIGNALS.items():
+        items = ((charts or {}).get("signals") or {}).get(name) or []
+        names = []
+        for item in items[:most]:
+            change = "" if item.get("change_5d") is None else " " + _percent(item["change_5d"], 1)
+            warning = " ⚠️" if item["ticker"] in avoided else ""
+            marked = marked or bool(warning)
+            names.append(f"{item['ticker']}{change}{warning}")
+        if names:
+            more = f" ve {len(items) - most} hisse daha" if len(items) > most else ""
+            lines.append(f"{label}: " + ", ".join(names) + more)
+    if not lines:
+        return []
+    note = "Geçmişte EMA kesişimlerinden sonra hisseler ortalamadan farklı gitmedi; tek başına al sinyali değil."
+    if marked:
+        note = "⚠️ hisse aynı zamanda uzak durulacaklar listesinde. " + note
+    return ["🔔 Yeni kesişimler (yanında 5 günlük değişim, çok yükselen önde):", *lines, f"({note})", ""]
+
+
+def _ranked_lines(items: list[dict], headlines: dict, chart_line: Callable[[str], str]) -> list[str]:
     lines = []
     for item in items:
         reasons = _reasons(item)
         lines.append(f"{item['rank']}. {item['ticker']}" + (f" — {reasons}" if reasons else ""))
+        chart = chart_line(item["ticker"])
+        if chart:
+            lines.append(f"   {chart}")
         mood = _news_line(headlines.get(item["ticker"]))
         if mood:
             lines.append(f"   {mood}")
@@ -208,14 +372,40 @@ def _data_line(quality: dict | None) -> list[str]:
     return lines
 
 
+def _length(text: str) -> int:
+    """Telegram counts UTF-16 units, so most emoji take two."""
+    return len(text.encode("utf-16-le")) // 2
+
+
 def format_message(
     daily: dict | None,
     quality: dict | None,
     live: dict | None,
     simulated: dict | None,
     session: str | None = None,
+    charts: dict | None = None,
 ) -> str:
-    """Plain-text message. `daily` is None when the training job produced nothing."""
+    """Plain-text message. `daily` is None when the training job produced nothing.
+
+    The chart readings give way when the text would pass Telegram's limit, so
+    the lists, the track record and the disclaimer always arrive.
+    """
+    for shown, names in [(charts, most) for most in SIGNAL_NAMES] + [(None, 0)]:
+        text = _compose(daily, quality, live, simulated, session, shown, names)
+        if _length(text) <= TELEGRAM_LIMIT:
+            return text
+    return text[:TELEGRAM_LIMIT]
+
+
+def _compose(
+    daily: dict | None,
+    quality: dict | None,
+    live: dict | None,
+    simulated: dict | None,
+    session: str | None,
+    charts: dict | None,
+    signal_names: int,
+) -> str:
     session = (daily or {}).get("session") or (quality or {}).get("session") or session
     lines = [f"📡 BIST Jarvis — {_date(session)} kapanışı", ""]
 
@@ -223,20 +413,22 @@ def format_message(
         lines += ["Bugün için model sonucu üretilemedi (veri ya da eğitim adımı tamamlanmadı).", ""]
         lines += _data_line(quality) if quality else []
         lines += ["", DISCLAIMER]
-        return "\n".join(lines)[:TELEGRAM_LIMIT]
+        return "\n".join(lines)
 
     model = daily.get("model") or {}
     health = (model.get("checks") or {}).get("health") or {}
     recommendations = daily.get("recommendations") or []
     bottom = daily.get("bottom") or []
     headlines = daily.get("news") or {}
+    stocks = (charts or {}).get("stocks") or {}
+    lines += _index_lines(charts)
     if bottom:
         lines.append(f"🚫 Uzak durulacaklar (modelin en zayıf gördüğü {len(bottom)} hisse):")
-        lines += _ranked_lines(bottom, headlines)
+        lines += _ranked_lines(bottom, headlines, lambda ticker: _avoid_chart(stocks.get(ticker)))
         lines += [_avoid_line(simulated, live), ""]
     if recommendations:
         lines.append(f"👀 İzleme listesi (grafiğe bakılacak {len(recommendations)} aday, al sinyali değil):")
-        lines += _ranked_lines(recommendations, headlines)
+        lines += _ranked_lines(recommendations, headlines, lambda ticker: _watch_chart(stocks.get(ticker)))
     if bottom or recommendations:
         lines.append("(lehine/aleyhine: modelin sıralamasını en çok etkileyen etkenler)")
         if any(_news_line(headlines.get(item["ticker"])) for item in bottom + recommendations):
@@ -247,11 +439,13 @@ def format_message(
     else:
         lines.append("Bugün liste yok.")
 
-    lines += ["", _unproven_line(simulated), _live_line(live), ""]
+    lines.append("")
+    lines += _signal_lines(charts, {item["ticker"] for item in bottom}, signal_names)
+    lines += [_unproven_line(simulated), _live_line(live), ""]
     lines += _model_lines(model)
     lines += _data_line(quality)
     lines += ["", DISCLAIMER]
-    return "\n".join(lines)[:TELEGRAM_LIMIT]
+    return "\n".join(lines)
 
 
 def send(token: str, chat_id: str, text: str, post: Callable = requests.post) -> int:

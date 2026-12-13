@@ -153,6 +153,21 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # Indicators for the message only. A failure here must not cost the day's
+      # predictions: the message then goes out without the chart readings.
+      - name: Chart readings
+        if: (steps.mode.outputs.mode == 'daily' || steps.mode.outputs.mode == 'search') && steps.before.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python -m jarvis.charts --data-dir data | tee charts.json
+          {
+            echo '### Chart readings'
+            echo '```json'
+            cat charts.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Simulated scorecard
         if: steps.mode.outputs.mode == 'simulate'
         run: |

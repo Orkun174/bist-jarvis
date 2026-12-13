@@ -44,6 +44,7 @@ def run(
         _read(data_dir / "scorecard" / "scorecard.json"),
         _read(data_dir / "scorecard" / "simulated.json"),
         session=day,
+        charts=_read(data_dir / "charts" / f"{day}.json"),
     )
     if not dry_run:
         sender(

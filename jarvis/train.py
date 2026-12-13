@@ -367,7 +367,7 @@ def structural_variants(champion: Recipe) -> list[Recipe]:
 
 
 def run_search(
-    data_dir: Path | str, as_of=None, candidates: int = 18, seed: int | None = None,
+    data_dir: Path | str, as_of=None, candidates: int = 21, seed: int | None = None,
     *, download: Downloader | None = yahoo_download,
 ) -> dict:
     """Try random recipes; one may replace the champion only through the exam.

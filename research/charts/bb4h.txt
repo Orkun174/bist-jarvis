@@ -1,0 +1,11 @@
+rows 93618 2024-06-03
+5d 4h-BB above upper              n=  4536 gain -0.03% vs avg -0.09% (t -1.4)
+5d 4h-BB below lower              n=  4307 gain -0.04% vs avg -0.24% (t -2.2)
+5d 4h-BB back inside from below   n=  3423 gain +0.15% vs avg -0.04% (t +0.1)
+5d 4h-BB upper half               n= 39998 gain -0.24% vs avg +0.06% (t -0.7)
+5d 4h-BB lower half               n= 44753 gain -0.11% vs avg -0.02% (t +0.7)
+10d 4h-BB above upper              n=  4536 gain -0.47% vs avg +0.05% (t +0.1)
+10d 4h-BB below lower              n=  4307 gain -0.00% vs avg -0.39% (t -1.1)
+10d 4h-BB back inside from below   n=  3423 gain -0.09% vs avg -0.24% (t -0.8)
+10d 4h-BB upper half               n= 39998 gain -0.31% vs avg +0.12% (t +0.8)
+10d 4h-BB lower half               n= 44753 gain +0.03% vs avg -0.07% (t -0.6)

@@ -23,11 +23,13 @@ from typing import Mapping
 import numpy as np
 import pandas as pd
 
+from jarvis import technicals as ta
+from jarvis.calendar import next_session
 from jarvis.config import EMBARGO_SESSIONS, HORIZON, TRAIN_YEARS
 from jarvis.eligibility import eligibility_history
 from jarvis.features import (
-    EXTRA_FEATURES, FEATURES, LOCAL_FEATURES, RANK_SUFFIX, RANKED_SOURCES, TURNOVER_RANK,
-    VIX_PERCENTILE, extra_features, local_features, macro_features,
+    CHART_FEATURES, EXTRA_FEATURES, FEATURES, LOCAL_FEATURES, RANK_SUFFIX, RANKED_SOURCES,
+    TURNOVER_RANK, VIX_PERCENTILE, chart_features, extra_features, local_features, macro_features,
 )
 from jarvis.store import Store
 
@@ -37,7 +39,7 @@ TARGET_COLUMNS = {
     "risk_adjusted": "target_risk_adjusted",
 }
 ROW_COLUMNS = [
-    "ticker", "date", *FEATURES, *EXTRA_FEATURES,
+    "ticker", "date", *FEATURES, *EXTRA_FEATURES, *CHART_FEATURES,
     *(name + RANK_SUFFIX for name in RANKED_SOURCES), VIX_PERCENTILE, "close", "eligible_pit",
     "fwd_excess", "fwd_excess_open", *TARGET_COLUMNS.values(), "label_end",
 ]
@@ -72,6 +74,9 @@ def build_rows(
     benchmark_forward = benchmark["Close"].shift(-HORIZON) / benchmark["Close"] - 1.0
     benchmark_forward_open = benchmark["Close"].shift(-HORIZON) / benchmark["Open"].shift(-1) - 1.0
 
+    week = session.to_period(ta.PERIODS["weekly"])
+    open_week = week if next_session(session).to_period(ta.PERIODS["weekly"]) == week else None
+
     frames = []
     for ticker in tickers:
         equity = store.read_prices(ticker)
@@ -87,6 +92,7 @@ def build_rows(
         excess = (stock_forward - benchmark_forward).reindex(equity.index)
 
         frame = features.join(extra_features(equity, benchmark["Close"]))
+        frame = frame.join(chart_features(equity, open_week))
         frame = frame.join(macro_frame.reindex(equity.index))
         frame["close"] = equity["Close"]
         frame["eligible_pit"] = eligibility["eligible_pit"].to_numpy()
