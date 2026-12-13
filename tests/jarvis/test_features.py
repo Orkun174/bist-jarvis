@@ -123,3 +123,24 @@ def test_extra_features_use_only_past_bars():
     expected = (close[day] / close[index[330]] - 1) - (benchmark[day] / benchmark[index[330]] - 1)
     assert full.loc[day, "Rel_Return_20D"] == pytest.approx(expected)
     assert full.loc[day, "High_252_Distance"] <= 0
+
+
+def test_chart_features_use_no_later_bar_and_no_unfinished_week():
+    from jarvis.features import CHART_FEATURES, chart_features
+    from tests.jarvis.synthetic import random_ohlcv
+
+    bars = random_ohlcv(5)
+    full = chart_features(bars)
+    assert tuple(full.columns) == CHART_FEATURES and full.iloc[-1].drop("Weekly_KAMA_SMA50_Gap").notna().all()
+    cut = bars[bars.index <= "2026-09-16"]                     # a Wednesday
+    partial = chart_features(cut, cut.index[-1].to_period("W-FRI"))
+    pd.testing.assert_frame_equal(partial, full.loc[partial.index], check_freq=False)
+    assert partial["Weekly_RSI"].iloc[-1] == partial["Weekly_RSI"].loc["2026-09-11"]
+
+
+def test_every_model_feature_has_a_turkish_label():
+    from jarvis.features import FEATURE_SETS
+    from jarvis.telegram import _feature_label
+
+    for name in {name for features in FEATURE_SETS for name in features}:
+        assert _feature_label(name) != name or name == "Supertrend"

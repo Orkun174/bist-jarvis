@@ -267,3 +267,53 @@ def test_message_shows_headline_sentiment_under_each_scored_pick():
     plain = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
     assert "haber:" not in plain and "duygu skoru" not in plain
 
+
+
+INDEX_CHART = {"close": 10776.0, "change": -0.0059, "supertrend": -1.0, "cloud": -1.0}
+CHARTS = {
+    "closed": {"weekly": False, "monthly": False},
+    "index": {
+        "daily": {**INDEX_CHART, "bollinger": 0.3, "ema5_8_gap": 0.01, "ema5_13_gap": -0.01, "avwap_gap": -0.002},
+        "weekly": {**INDEX_CHART, "rsi": 34.1, "macd_v": -112.8, "kama_sma50_gap": -0.12, "kama_sma50_previous_gap": -0.115},
+        "four_hour": {**INDEX_CHART, "bollinger": 1.2},
+    },
+    "stocks": {
+        "ARCLK": {"change_5d": 0.042, "change_20d": -0.01, "weekly": {"kama_sma50_gap": -0.02, "kama_sma50_previous_gap": -0.04},
+                  "daily": {"supertrend": 1.0, "cloud": 0.0, "avwap_gap": 0.1, "bollinger": 0.8,
+                            "ema5_8_bars_since_up": 0, "ema5_13_bars_since_up": 1, "ema9_21_bars_since_up": 9}},
+        "ZZZ": {"change_5d": -0.05, "change_20d": None, "daily": {"avwap_gap": -0.096}},
+    },
+    "signals": {"daily_ema5_8": [{"ticker": f"T{i}", "change_5d": 0.05} for i in range(8)] + [{"ticker": "ZZZ", "change_5d": None}]},
+}
+
+
+def test_message_reads_the_index_and_the_listed_charts():
+    daily = {**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}]}
+    text = format_message(daily, QUALITY, LIVE_EMPTY, SIMULATED, charts=CHARTS)
+    assert "📊 BIST 100: 10.776" in text
+    assert "Günlük: %-0,59 · Supertrend aşağı · bulutun altında · EMA-5, EMA-8'in üstünde ama EMA-13'ün altında" in text
+    assert "Haftalık: %-0,59 (hafta sürüyor)" in text
+    assert "KAMA-10, SMA-50'nin %12,0 altında, uzaklaşıyor · RSI 34 · MACD-V -113" in text
+    assert "4 saatlik: %-0,59 · Supertrend aşağı · bulutun altında · BB üst bandın dışında" in text
+    assert "5 gün %+4,2 · 20 gün %-1,0 · Supertrend yukarı · bulutun içinde" in text
+    assert "günlük EMA-5, EMA-13'ü 1 gün önce yukarı kesti" in text and "EMA-8'i yeni" not in text
+    assert "haftalık KAMA-10, SMA-50'nin %2,0 altında, yaklaşıyor" in text
+    assert "5 gün %-5,0 · AVWAP'ın %9,6 altında" in text
+    assert "T5 %+5,0 ve 3 hisse daha" in text
+
+
+def test_signal_also_on_the_avoid_list_is_marked():
+    charts = {"signals": {"daily_ema5_13": [{"ticker": "ZZZ", "change_5d": 0.01}]}}
+    text = format_message({**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}]}, QUALITY, LIVE_EMPTY, SIMULATED, charts=charts)
+    assert "Artış, günlük EMA-5 > EMA-13: ZZZ %+1,0 ⚠️" in text
+    assert "uzak durulacaklar listesinde" in text
+    assert "kesişimler" not in format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
+
+
+def test_long_message_gives_up_chart_details_not_the_disclaimer():
+    names = [{"ticker": "X" * 90, "change_5d": 0.05}] * 6
+    charts = {**CHARTS, "signals": {name: names for name in (
+        "daily_ema5_8", "daily_ema5_13", "daily_ema9_21", "weekly_ema5_8", "weekly_ema5_13", "weekly_ema9_21")}}
+    text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED, charts=charts)
+    assert len(text.encode("utf-16-le")) // 2 <= 4096
+    assert text.endswith("Yatırım tavsiyesi değildir.") and "ve 3 hisse daha" in text

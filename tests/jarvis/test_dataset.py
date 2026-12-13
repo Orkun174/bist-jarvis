@@ -4,7 +4,7 @@ import pytest
 
 from jarvis.dataset import TARGET_COLUMNS, build_rows, prediction_slice, training_slice
 from jarvis.features import (
-    EXTRA_FEATURES, FEATURES, LOCAL_FEATURES, RANKED_FEATURES, VIX_PERCENTILE,
+    CHART_FEATURES, EXTRA_FEATURES, FEATURES, LOCAL_FEATURES, RANKED_FEATURES, VIX_PERCENTILE,
 )
 from jarvis.store import Store
 from tests.jarvis.synthetic import CALENDAR, SESSION, build_market, random_ohlcv
@@ -21,7 +21,7 @@ def market(tmp_path_factory):
 def test_columns(market):
     rows = market[3]
     ranked = [name for name in RANKED_FEATURES if name not in EXTRA_FEATURES]
-    expected = ["ticker", "date", *FEATURES, *EXTRA_FEATURES, *ranked, VIX_PERCENTILE, "close",
+    expected = ["ticker", "date", *FEATURES, *EXTRA_FEATURES, *CHART_FEATURES, *ranked, VIX_PERCENTILE, "close",
                 "eligible_pit", "fwd_excess", "fwd_excess_open", "target", "target_cs_median",
                 "target_risk_adjusted", "label_end"]
     assert list(rows.columns) == expected

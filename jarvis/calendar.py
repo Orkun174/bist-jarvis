@@ -37,3 +37,11 @@ def sessions_until(session: pd.Timestamp, count: int) -> pd.DatetimeIndex:
     start = session - pd.Timedelta(days=count * 2 + 30)
     sessions = pd.DatetimeIndex(_calendar(start, session).sessions).tz_localize(None).normalize()
     return sessions[-count:]
+
+
+def next_session(session: pd.Timestamp) -> pd.Timestamp:
+    """The first XIST session after `session`."""
+    session = pd.Timestamp(session).normalize()
+    start = session + pd.Timedelta(days=1)
+    sessions = _calendar(start, start + pd.Timedelta(days=20)).sessions
+    return pd.Timestamp(sessions[0]).tz_localize(None).normalize()

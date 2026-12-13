@@ -12,6 +12,7 @@ from typing import Mapping
 import numpy as np
 import pandas as pd
 
+from jarvis import technicals as ta
 from jarvis.macro import MACRO_SYMBOLS
 
 FEATURE_VERSION = "jarvis-features-v1"
@@ -59,12 +60,24 @@ RANKED_SOURCES = tuple(name for name in STOCK_FEATURES if name != TURNOVER_RANK)
 RANKED_FEATURES = tuple(name + RANK_SUFFIX for name in RANKED_SOURCES) + (TURNOVER_RANK,)
 FEATURES_V3 = RANKED_FEATURES + MACRO_FEATURES
 FEATURES_V4 = RANKED_FEATURES            # no macro: pure "which stock today"
-FEATURE_SETS = (FEATURES_V2, FEATURES_V3, FEATURES_V4)
-FEATURE_SET_NAMES = {FEATURES: "v1", FEATURES_V2: "v2", FEATURES_V3: "v3", FEATURES_V4: "v4"}
+
+# Chart indicators as distances and states. In the 250-session walk-forward of
+# Dec 2026 they improved v1 in all three periods (research/charts/README.md),
+# too little to adopt outright, so they compete in the weekly exam like the rest.
+CHART_FEATURES = (
+    "AVWAP_Distance", "EMA5_EMA8_Gap", "EMA5_EMA13_Gap", "EMA9_EMA21_Gap", "Bollinger_Position",
+    "SMA50_Distance", "Supertrend", "Cloud_Position",
+    "Weekly_KAMA_SMA50_Gap", "Weekly_RSI", "Weekly_MACD_V", "Weekly_EMA9_EMA21_Gap",
+)
+FEATURES_V5 = FEATURES + CHART_FEATURES
+FEATURE_SETS = (FEATURES_V2, FEATURES_V3, FEATURES_V4, FEATURES_V5)
+FEATURE_SET_NAMES = {
+    FEATURES: "v1", FEATURES_V2: "v2", FEATURES_V3: "v3", FEATURES_V4: "v4", FEATURES_V5: "v5",
+}
 
 
 def feature_set_name(features: tuple[str, ...]) -> str:
-    """"v1".."v4" for the known feature sets, "custom-<n>" otherwise."""
+    """"v1".."v5" for the known feature sets, "custom-<n>" otherwise."""
     return FEATURE_SET_NAMES.get(tuple(features), f"custom-{len(features)}")
 
 VIX_PERCENTILE = "VIX_Percentile"
@@ -171,6 +184,42 @@ def extra_features(equity: pd.DataFrame, benchmark_close: pd.Series) -> pd.DataF
     columns["Beta_60D"] = returns.rolling(60).cov(benchmark_returns) / variance.replace(0, np.nan)
     columns["_turnover"] = (close * volume).rolling(20).median()
     return pd.DataFrame(columns, index=equity.index).replace([np.inf, -np.inf], np.nan)
+
+
+def chart_features(equity: pd.DataFrame, open_week: pd.Period | None = None) -> pd.DataFrame:
+    """CHART_FEATURES for one ticker. Weekly values come from finished weeks only.
+
+    `open_week` is the week still being traded at the newest session, or None
+    when that session ended its week.
+    """
+    close = equity["Close"]
+    frame = pd.DataFrame(
+        {
+            "AVWAP_Distance": close / ta.anchored_vwap(equity) - 1.0,
+            "EMA5_EMA8_Gap": ta.ema(close, 5) / ta.ema(close, 8) - 1.0,
+            "EMA5_EMA13_Gap": ta.ema(close, 5) / ta.ema(close, 13) - 1.0,
+            "EMA9_EMA21_Gap": ta.ema(close, 9) / ta.ema(close, 21) - 1.0,
+            "Bollinger_Position": ta.bollinger_position(close),
+            "SMA50_Distance": close / ta.sma(close, 50) - 1.0,
+            "Supertrend": ta.supertrend(equity),
+            "Cloud_Position": ta.cloud_position(equity),
+        },
+        index=equity.index,
+    )
+    weeks = ta.resample(equity, "weekly")
+    weeks = weeks[weeks.index.to_period(ta.PERIODS["weekly"]) != open_week]
+    weekly_close = weeks["Close"]
+    weekly = pd.DataFrame(
+        {
+            "Weekly_KAMA_SMA50_Gap": ta.kama(weekly_close) / ta.sma(weekly_close, 50) - 1.0,
+            "Weekly_RSI": ta.rsi(weekly_close),
+            "Weekly_MACD_V": ta.macd_v(weeks),
+            "Weekly_EMA9_EMA21_Gap": ta.ema(weekly_close, 9) / ta.ema(weekly_close, 21) - 1.0,
+        },
+        index=weeks.index,
+    )
+    frame = frame.join(weekly.reindex(equity.index, method="ffill"))
+    return frame[list(CHART_FEATURES)].replace([np.inf, -np.inf], np.nan)
 
 
 def _available_on_calendar(native: pd.DataFrame, calendar: pd.DatetimeIndex) -> pd.DataFrame:
