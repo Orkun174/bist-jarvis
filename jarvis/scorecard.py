@@ -25,6 +25,12 @@ def _window(graded: pd.DataFrame) -> dict:
     avoided = graded[graded["avoid"]]
     scores = daily_scores(graded, cost_bps=0.0)
     rank_ic = scores["rank_ic"].dropna()
+    # What every eligible stock did on the days with a list. Each day counts once,
+    # as it does for the lists, which always hold the same number of stocks.
+    everyone = None
+    if not picks.empty:
+        listed = graded[graded["date"].isin(picks["date"])]
+        everyone = listed.assign(trailed=listed["fwd_excess"] < 0).groupby("date")[["fwd_excess", "trailed"]].mean()
     return {
         "recommendations": int(len(picks)),
         "hit_rate": None if picks.empty else float((picks["fwd_excess"] > 0).mean()),
@@ -35,6 +41,8 @@ def _window(graded: pd.DataFrame) -> dict:
         "avoid_count": int(len(avoided)),
         "avoid_hit_rate": None if avoided.empty else float((avoided["fwd_excess"] < 0).mean()),
         "avoid_mean_excess": None if avoided.empty else float(avoided["fwd_excess"].mean()),
+        "all_mean_excess": None if everyone is None else float(everyone["fwd_excess"].mean()),
+        "all_trailed_rate": None if everyone is None else float(everyone["trailed"].mean()),
     }
 
 

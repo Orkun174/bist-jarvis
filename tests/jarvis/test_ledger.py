@@ -150,6 +150,7 @@ def test_scorecard_empty_ledger():
             "recommendations": 0, "hit_rate": None, "mean_excess": None,
             "mean_rank_ic": None, "days": 0,
             "avoid_count": 0, "avoid_hit_rate": None, "avoid_mean_excess": None,
+            "all_mean_excess": None, "all_trailed_rate": None,
         }
     assert all(b["count"] == 0 and b["hit_rate"] is None for b in card["calibration"])
     assert not np.isnan(card["pending"])
@@ -173,3 +174,15 @@ def test_scorecard_skips_the_avoid_list_on_unhealthy_days():
              "matured": True, "fwd_excess": -0.01} for rank in range(1, 26)]
     ledger = pd.DataFrame(rows).reindex(columns=LEDGER_COLUMNS)
     assert scorecard(ledger, EXIT, "live")["windows"]["all"]["avoid_count"] == 0
+
+
+def test_scorecard_baseline_weighs_each_listed_day_once():
+    def day(date, names, trailing, recommend=True):
+        return [{"date": date, "ticker": f"T{rank:02d}", "prob": 0.5, "rank": rank,
+                 "recommended": recommend and rank <= 5, "matured": True,
+                 "fwd_excess": -0.02 if rank <= trailing else 0.02} for rank in range(1, names + 1)]
+
+    rows = day(DAY, 40, 40) + day(CALENDAR[11], 20, 0) + day(CALENDAR[12], 20, 20, recommend=False)
+    window = scorecard(pd.DataFrame(rows).reindex(columns=LEDGER_COLUMNS), EXIT, "live")["windows"]["all"]
+    assert window["all_trailed_rate"] == pytest.approx(0.5)      # the day without a list is left out
+    assert window["all_mean_excess"] == pytest.approx(0.0)

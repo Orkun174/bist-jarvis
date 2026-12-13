@@ -151,6 +151,15 @@ def _unproven_line(simulated: dict | None) -> str:
     return "⚠️ İzleme listesi kanıtlanmadı; canlı karne birikene kadar deneme amaçlıdır."
 
 
+def _baseline(window: dict, beat: bool = False) -> str:
+    """The same two numbers for every eligible stock, so a list's record can be judged."""
+    trailed, mean = window.get("all_trailed_rate"), window.get("all_mean_excess")
+    if trailed is None or mean is None:
+        return ""
+    rate = 1 - trailed if beat else trailed
+    return f" (tüm uygun hisselerde {_percent(rate, 0, signed=False)} ve {_percent(mean)})"
+
+
 def _avoid_line(simulated: dict | None, live: dict | None) -> str:
     """Track record of the avoid list: simulated, then live once graded."""
     parts = []
@@ -159,14 +168,14 @@ def _avoid_line(simulated: dict | None, live: dict | None) -> str:
         parts.append(
             f"Simülasyonda bu listeye giren {_thousands(sim['avoid_count'])} hisseden endeksin "
             f"gerisinde kalan oranı {_percent(sim['avoid_hit_rate'], 0, signed=False)} "
-            f"(5 günde ortalama {_percent(sim['avoid_mean_excess'])})."
+            f"· 5 günde ort. {_percent(sim['avoid_mean_excess'])}{_baseline(sim)}."
         )
     window = ((live or {}).get("windows") or {}).get("60") or {}
     if window.get("avoid_count") and window.get("avoid_hit_rate") is not None:
         parts.append(
             f"Canlı (son 60 seans): {window['avoid_count']} hisse · "
             f"endeksin gerisinde kalan {_percent(window['avoid_hit_rate'], 0, signed=False)} · "
-            f"ort. {_percent(window['avoid_mean_excess'])}"
+            f"ort. {_percent(window['avoid_mean_excess'])}{_baseline(window)}"
         )
     else:
         parts.append("Canlı karnesi: henüz notlanan yok.")
@@ -330,7 +339,7 @@ def _live_line(live: dict | None) -> str:
     return (
         f"İzleme listesi canlı karnesi (son 60 seans): {window['recommendations']} hisse · "
         f"isabet {_percent(window['hit_rate'], 0, signed=False)} · "
-        f"ort. fazla getiri {_percent(window['mean_excess'])}"
+        f"ort. fazla getiri {_percent(window['mean_excess'])}{_baseline(window, beat=True)}"
     )
 
 
