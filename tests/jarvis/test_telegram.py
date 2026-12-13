@@ -240,7 +240,7 @@ def test_avoid_list_shows_its_simulated_and_live_record():
             "avoid_count": 40, "avoid_hit_rate": 0.7, "avoid_mean_excess": -0.012}}}
     text = format_message(daily, QUALITY, live, simulated)
     assert "89. ZZZ — aleyhine: oynaklık (ATR)" in text
-    assert "Simülasyonda bu listeye giren 1.225 hisseden endeksin gerisinde kalan oranı %66 (5 günde ortalama %-1,86)." in text
+    assert "Simülasyonda bu listeye giren 1.225 hisseden endeksin gerisinde kalan oranı %66 · 5 günde ort. %-1,86." in text
     assert "Canlı (son 60 seans): 40 hisse · endeksin gerisinde kalan %70 · ort. %-1,20" in text
 
 
@@ -317,3 +317,12 @@ def test_long_message_gives_up_chart_details_not_the_disclaimer():
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED, charts=charts)
     assert len(text.encode("utf-16-le")) // 2 <= 4096
     assert text.endswith("Yatırım tavsiyesi değildir.") and "ve 3 hisse daha" in text
+
+
+def test_records_are_shown_next_to_the_average_stock():
+    window = {"recommendations": 55, "hit_rate": 0.27, "mean_excess": -0.0194, "avoid_count": 55,
+              "avoid_hit_rate": 0.62, "avoid_mean_excess": -0.0091, "all_trailed_rate": 0.62, "all_mean_excess": -0.0109}
+    daily = {**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}]}
+    text = format_message(daily, QUALITY, {"windows": {"60": window}}, SIMULATED)
+    assert "endeksin gerisinde kalan %62 · ort. %-0,91 (tüm uygun hisselerde %62 ve %-1,09)" in text
+    assert "isabet %27 · ort. fazla getiri %-1,94 (tüm uygun hisselerde %38 ve %-1,09)" in text
