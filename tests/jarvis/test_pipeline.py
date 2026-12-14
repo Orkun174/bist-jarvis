@@ -204,3 +204,38 @@ def test_lag_waits_last_until_the_morning_deadline_within_the_job_cap():
     assert lag_retries(friday, trt("2026-11-21 09:17")) == 14
     # Past the deadline (weekend catch-up): the old minimum still applies.
     assert lag_retries(friday, trt("2026-11-22 10:00")) == LAG_RETRIES
+
+
+def _report(store, day):
+    return json.loads((store.root / "quality" / f"{day}.json").read_text(encoding="utf-8"))
+
+
+def _broken_symbols():
+    raise UniverseError("Hisse listesi alınamadı: zaman aşımı")
+
+
+def test_failed_symbol_list_reuses_the_last_complete_one(tmp_path, monkeypatch):
+    monkeypatch.setattr("jarvis.pipeline.MIN_UNIVERSE_SIZE", len(TICKERS))
+    execute(tmp_path)
+    store = Store(tmp_path / "data")
+    assert _report(store, "2026-11-13")["universe_from"] is None
+
+    extended = bars(sessions=sessions_until(pd.Timestamp("2026-11-18"), 303))
+
+    def later(symbols, start, end):
+        return {s: extended[(extended.index >= start) & (extended.index <= end)] for s in symbols}
+
+    def on(day, **overrides):
+        return run(
+            tmp_path / "data", pd.Timestamp(f"{day} 19:00", tz="Europe/Istanbul"),
+            symbols=_broken_symbols, download=later, reference=reference, exclusions=exclusions,
+            exclusions_path=tmp_path / "manual.csv", wait=no_wait, **overrides,
+        )
+
+    assert on("2026-11-16")["tickers"] == len(TICKERS)
+    on("2026-11-17", limit=2)                        # too small to serve as a list later
+    assert on("2026-11-18")["tickers"] == len(TICKERS)
+    for day in ("2026-11-16", "2026-11-18"):         # the day the list was really fetched
+        assert _report(store, day)["universe_from"] == "2026-11-13"
+    with pytest.raises(UniverseError):               # never a list from a later day
+        on("2026-11-12")

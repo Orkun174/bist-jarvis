@@ -20,8 +20,8 @@ import pandas as pd
 
 from jarvis.calendar import last_completed_session, sessions_until
 from jarvis.config import (
-    LAG_DEADLINE_HOUR, LAG_MAX_WAIT_SECONDS, LAG_RETRIES, LAG_WAIT_SECONDS, QUALITY_WINDOW,
-    SOURCE_LAG_RATIO, TRT,
+    LAG_DEADLINE_HOUR, LAG_MAX_WAIT_SECONDS, LAG_RETRIES, LAG_WAIT_SECONDS, MIN_UNIVERSE_SIZE,
+    QUALITY_WINDOW, SOURCE_LAG_RATIO, TRT,
 )
 from jarvis.eligibility import eligibility_today
 from jarvis.exclusions import COLUMNS, load_exclusions
@@ -74,6 +74,27 @@ def _automatic_exclusions(
     return pd.concat(non_empty, ignore_index=True) if non_empty else fresh
 
 
+def _last_symbols(store: Store, session: pd.Timestamp) -> tuple[list[str], str] | None:
+    """The newest complete stored symbol list and the day it was really fetched.
+
+    A day that ran on the stored list is recorded like any other, so its own
+    report says which day the list came from. `--limit` runs are too small to count.
+    """
+    stored = store.read_table("universe/universe")
+    if stored.empty:
+        return None
+    sizes = stored[stored["session"] <= session].groupby("session").size()
+    complete = sizes[sizes >= MIN_UNIVERSE_SIZE]
+    if complete.empty:
+        return None
+    day = complete.index.max()
+    label = day.date().isoformat()
+    report = store.root / "quality" / f"{label}.json"
+    if report.exists():
+        label = json.loads(report.read_text(encoding="utf-8")).get("universe_from") or label
+    return sorted(stored.loc[stored["session"] == day, "ticker"]), label
+
+
 def _source_lagging(store: Store, tickers: list[str], session: pd.Timestamp) -> bool:
     missing = 0
     for ticker in tickers:
@@ -103,10 +124,18 @@ def run(
     wait: Callable[[float], object] = time.sleep,
 ) -> dict:
     session = last_completed_session(as_of)
-    tickers = symbols()  # raises UniverseError before anything is written
+    store = Store(data_dir)
+    universe_from = None
+    try:
+        tickers = symbols()
+    except UniverseError as error:
+        stored = _last_symbols(store, session)
+        if stored is None:
+            raise  # nothing has been written yet
+        tickers, universe_from = stored
+        LOG.warning("%s %s listesi kullanılıyor (%d hisse).", error, universe_from, len(tickers))
     if limit is not None:
         tickers = tickers[:limit]
-    store = Store(data_dir)
 
     LOG.info("Seans %s: %d hisse için fiyatlar güncelleniyor.", session.date(), len(tickers))
     statuses = update_prices(store, tickers, session, download=download)
@@ -146,6 +175,7 @@ def run(
 
     report["exclusion_sources"] = source_status
     report["source_lag"] = source_lag
+    report["universe_from"] = universe_from  # None: fetched today
     report["eligible"] = int(today["eligible"].sum())
     report["reasons"] = {
         str(reason or "eligible"): int(count)

@@ -326,3 +326,9 @@ def test_records_are_shown_next_to_the_average_stock():
     text = format_message(daily, QUALITY, {"windows": {"60": window}}, SIMULATED)
     assert "endeksin gerisinde kalan %62 · ort. %-0,91 (tüm uygun hisselerde %62 ve %-1,09)" in text
     assert "isabet %27 · ort. fazla getiri %-1,94 (tüm uygun hisselerde %38 ve %-1,09)" in text
+
+
+def test_stored_symbol_list_is_reported():
+    text = format_message(DAILY, {**QUALITY, "universe_from": "2026-11-13"}, None, SIMULATED)
+    assert "Uyarı: hisse listesi alınamadı, 13 Kasım 2026 listesi kullanıldı." in text
+    assert "hisse listesi alınamadı" not in format_message(DAILY, QUALITY, None, SIMULATED)

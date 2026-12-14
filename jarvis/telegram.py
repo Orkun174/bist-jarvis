@@ -369,6 +369,9 @@ def _data_line(quality: dict | None) -> list[str]:
         f"{reasons.get('erratic', 0)} düzensiz · {reasons.get('low_liquidity', 0)} düşük hacim"
     ]
     sources = quality.get("exclusion_sources") or {}
+    if quality.get("universe_from"):
+        lines.append(f"Uyarı: hisse listesi alınamadı, {_date(quality['universe_from'])} "
+                     "listesi kullanıldı.")
     if sources.get("measures") == "failed":
         lines.append("Uyarı: tedbir listesi alınamadı, son başarılı liste kullanıldı.")
     if sources.get("kap_markets") == "failed":
