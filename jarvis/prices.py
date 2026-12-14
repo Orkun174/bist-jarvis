@@ -4,15 +4,17 @@ from __future__ import annotations
 
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 import pandas as pd
 
-from jarvis.config import HISTORY_YEARS, OHLCV
+from jarvis.config import HISTORY_YEARS, LAST_PRICE_HOUR, OHLCV, TRT
 from jarvis.store import Store
 
 LOG = logging.getLogger("jarvis.prices")
 BATCH_SIZE = 50
+LAST_PRICE_WORKERS = 8
 # Relative close difference on the overlap bar that signals a new adjustment basis.
 ADJUSTMENT_TOLERANCE = 0.001
 
@@ -21,6 +23,68 @@ Downloader = Callable[[list[str], pd.Timestamp, pd.Timestamp], dict[str, pd.Data
 
 def yahoo_symbol(ticker: str) -> str:
     return f"{ticker}.IS"
+
+
+def yahoo_last_bar(symbol: str) -> tuple[pd.Series, float, pd.Timestamp]:
+    """(newest unadjusted daily bar, last price, time of the last price) for one symbol."""
+    import yfinance as yf
+
+    ticker = yf.Ticker(symbol)
+    bar = ticker.history(period="5d", auto_adjust=False).iloc[-1]
+    quote = ticker.history_metadata
+    when = quote["regularMarketTime"]  # a timestamp or epoch seconds, depending on the version
+    when = pd.Timestamp(when, unit="s", tz="UTC") if isinstance(when, (int, float)) else pd.Timestamp(when)
+    return bar, float(quote["regularMarketPrice"]), when.tz_convert(TRT)
+
+
+def fill_empty_closes(
+    frames: dict[str, pd.DataFrame],
+    session: pd.Timestamp,
+    last_bar: Callable[[str], tuple[pd.Series, float, pd.Timestamp]] = yahoo_last_bar,
+    now: pd.Timestamp | None = None,
+) -> int:
+    """Complete BIST bars of `session` that came without a close; returns how many.
+
+    The newest bar needs no adjustment, so the unadjusted one fits the adjusted
+    history. Anything that does not belong to `session` is left alone, and the
+    caller then waits for Yahoo as before.
+    """
+    session = pd.Timestamp(session).normalize()
+    now = pd.Timestamp.now(tz=TRT) if now is None else now
+    if now < (session + pd.Timedelta(hours=LAST_PRICE_HOUR)).tz_localize(TRT):
+        return 0
+
+    def lacks_close(frame: pd.DataFrame) -> bool:
+        days = pd.DatetimeIndex(frame.index).tz_localize(None).normalize()
+        return not frame.loc[days == session, "Close"].notna().any()
+
+    def fetch(symbol: str) -> pd.DataFrame | None:
+        try:
+            bar, price, when = last_bar(symbol)
+        except Exception as error:  # delisted symbols, network errors, missing fields
+            LOG.debug("Son fiyat alınamadı (%s): %s", symbol, error)
+            return None
+        day = pd.Timestamp(bar.name).tz_localize(None).normalize()
+        if day != session or when.tz_localize(None).normalize() != session or not price > 0:
+            return None
+        # Also refuses a bar without prices. The slack covers Yahoo's float32 rounding.
+        if not bar["Low"] * (1 - 1e-6) <= price <= bar["High"] * (1 + 1e-6):
+            return None
+        return pd.DataFrame([{**bar[OHLCV].to_dict(), "Close": price}], index=pd.DatetimeIndex([session]))
+
+    symbols = [s for s, frame in frames.items() if s.endswith(".IS") and lacks_close(frame)]
+    filled = 0
+    with ThreadPoolExecutor(LAST_PRICE_WORKERS) as pool:
+        for symbol, bar in zip(symbols, pool.map(fetch, symbols)):
+            if bar is None:
+                continue
+            frame = frames[symbol][OHLCV].copy()
+            frame.index = pd.DatetimeIndex(frame.index).tz_localize(None).normalize()
+            frames[symbol] = pd.concat([frame[frame.index != session], bar]).sort_index()
+            filled += 1
+    if filled:
+        LOG.info("Yahoo kapanışı boş verdi; %d / %d sembolde son fiyat kullanıldı.", filled, len(symbols))
+    return filled
 
 
 def yahoo_download(
@@ -61,6 +125,7 @@ def yahoo_download(
                 if not frame.empty:
                     result[symbol] = frame
             break
+    fill_empty_closes(result, end)
     return result
 
 

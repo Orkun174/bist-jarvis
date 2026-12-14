@@ -31,6 +31,11 @@ LAG_WAIT_SECONDS = 15 * 60
 # keeps the whole job under GitHub's six-hour limit.
 LAG_DEADLINE_HOUR = 13
 LAG_MAX_WAIT_SECONDS = 285 * 60
+# In that gap the daily bar is there without its close, while Yahoo's "last
+# price" already holds it: on 2026-12-14 it equalled Is Yatirim's official close
+# for all 628 stocks that had one. It is trusted from this hour (TRT) of the
+# session day on, well after the closing auction and Yahoo's 15-minute delay.
+LAST_PRICE_HOUR = 19
 
 # Eligibility (manipulation filter).
 MIN_HISTORY_SESSIONS = 252

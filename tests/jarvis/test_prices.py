@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from jarvis.config import OHLCV
 from jarvis.prices import update_prices
@@ -129,3 +130,57 @@ def test_only_the_overlap_bar_returned_is_fetch_failed(tmp_path):
     recorder = Recorder({"THYAO.IS": bars(["2026-11-12"])})
     statuses = update_prices(store, ["THYAO"], SESSION, download=recorder)
     assert statuses == {"THYAO": "fetch_failed"}
+
+
+def _last_bar(day="2026-12-14", price=332.75, at="2026-12-14 18:09", high=339.75):
+    bar = pd.Series({"Open": 332.5, "High": high, "Low": 329.25, "Close": float("nan"), "Volume": 5.0},
+                    name=pd.Timestamp(day, tz="Europe/Istanbul"))
+    return lambda symbol: (bar, price, pd.Timestamp(at, tz="Europe/Istanbul"))
+
+
+def _fill(last_bar, symbol="THYAO.IS", now="2026-12-15 00:40", empty_row=True):
+    from jarvis.prices import fill_empty_closes
+
+    frame = bars(["2026-12-10", "2026-12-11", "2026-12-14"])
+    frame.loc["2026-12-14", ["Open", "High", "Low", "Close"]] = float("nan")
+    frames = {symbol: frame if empty_row else frame.iloc[:-1]}
+    count = fill_empty_closes(frames, pd.Timestamp("2026-12-14"), last_bar, pd.Timestamp(now, tz="Europe/Istanbul"))
+    return count, frames[symbol]
+
+
+@pytest.mark.parametrize("empty_row", [True, False])
+def test_empty_close_is_filled_from_the_last_price(empty_row):
+    count, frame = _fill(_last_bar(), empty_row=empty_row)
+    assert count == 1 and len(frame) == 3
+    assert frame.loc["2026-12-14"].to_dict() == {
+        "Open": 332.5, "High": 339.75, "Low": 329.25, "Close": 332.75, "Volume": 5.0}
+    assert frame["Close"].iloc[0] == 10.0
+
+
+@pytest.mark.parametrize("last_bar, options", [
+    (_last_bar(at="2026-12-11 18:09"), {}),                   # price of an earlier day
+    (_last_bar(at="2026-12-15 10:01"), {}),                   # the next session already trades
+    (_last_bar(day="2026-12-11"), {}),                        # no bar for the session
+    (_last_bar(price=400.0), {}),                             # outside the day's range
+    (_last_bar(high=float("nan")), {}),                       # a bar without prices
+    (_last_bar(), {"now": "2026-12-14 18:20"}),               # the close may still change
+    (_last_bar(), {"symbol": "^VIX"}),                        # not a BIST series
+    (lambda symbol: {}["missing"], {}),                       # the request failed
+])
+def test_doubtful_last_price_is_not_used(last_bar, options):
+    count, frame = _fill(last_bar, **options)
+    assert count == 0 and pd.isna(frame["Close"].iloc[-1])
+
+
+def test_existing_close_is_kept():
+    from jarvis.prices import fill_empty_closes
+
+    frames = {"THYAO.IS": bars(["2026-12-11", "2026-12-14"])}
+    assert fill_empty_closes(frames, pd.Timestamp("2026-12-14"), _last_bar(),
+                             pd.Timestamp("2026-12-15 00:40", tz="Europe/Istanbul")) == 0
+    assert frames["THYAO.IS"]["Close"].iloc[-1] == 10.0
+
+
+def test_close_at_the_days_high_survives_float_rounding():
+    count, frame = _fill(_last_bar(price=339.75, high=339.75 * (1 - 5e-8)))
+    assert count == 1 and frame["Close"].iloc[-1] == 339.75
