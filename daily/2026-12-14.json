@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.253,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "EGEEN"
+    },
+    {
+      "prob": 0.2866,
+      "rank": 78,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "AKSEN"
+    },
+    {
+      "prob": 0.2911,
+      "rank": 77,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TRENJ"
+    },
+    {
+      "prob": 0.2969,
+      "rank": 76,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "ALTNY"
+    },
+    {
+      "prob": 0.2975,
+      "rank": 75,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "DOFRB"
+    }
+  ],
+  "eligible": 79,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.020668
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.952653359298929
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.08578013390728097,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126805
+      }
+    },
+    "model_id": "2026-12-14-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.4268,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.4167,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ENERY"
+    },
+    {
+      "prob": 0.4116,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "BRSAN"
+    },
+    {
+      "prob": 0.409,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.408,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "MPARK"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.010660644119998772,
+    "all_trailed_rate": 0.6238118173119055,
+    "avoid_count": 60,
+    "avoid_hit_rate": 0.6166666666666667,
+    "avoid_mean_excess": -0.007995156911583451,
+    "days": 12,
+    "hit_rate": 0.3,
+    "mean_excess": -0.01853322812771875,
+    "mean_rank_ic": 0.0011244042464778456,
+    "recommendations": 60
+  },
+  "session": "2026-12-14",
+  "top": [
+    {
+      "prob": 0.4268,
+      "rank": 1,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.4167,
+      "rank": 2,
+      "ticker": "ENERY"
+    },
+    {
+      "prob": 0.4116,
+      "rank": 3,
+      "ticker": "BRSAN"
+    },
+    {
+      "prob": 0.409,
+      "rank": 4,
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.408,
+      "rank": 5,
+      "ticker": "MPARK"
+    },
+    {
+      "prob": 0.4062,
+      "rank": 6,
+      "ticker": "AEFES"
+    },
+    {
+      "prob": 0.4027,
+      "rank": 7,
+      "ticker": "ORGE"
+    },
+    {
+      "prob": 0.4026,
+      "rank": 8,
+      "ticker": "OYAKC"
+    },
+    {
+      "prob": 0.4022,
+      "rank": 9,
+      "ticker": "TABGD"
+    },
+    {
+      "prob": 0.3984,
+      "rank": 10,
+      "ticker": "GMTAS"
+    }
+  ]
+}

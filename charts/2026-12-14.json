@@ -1,0 +1,679 @@
+{
+  "closed": {
+    "monthly": false,
+    "weekly": false
+  },
+  "index": {
+    "daily": {
+      "avwap_gap": 0.00853,
+      "bar": "2026-12-14T00:00:00",
+      "bollinger": 0.4049,
+      "change": 0.01042,
+      "close": 10888.3,
+      "cloud": -1.0,
+      "ema5_13_bars_since_up": null,
+      "ema5_13_gap": -0.00673,
+      "ema5_8_bars_since_up": null,
+      "ema5_8_gap": -0.00152,
+      "ema9_21_bars_since_up": null,
+      "ema9_21_gap": -0.0144,
+      "sma50_gap": -0.0444,
+      "supertrend": -1.0
+    },
+    "four_hour": {
+      "bar": "2026-12-14T17:30:00",
+      "bollinger": 0.83206,
+      "change": 0.00126,
+      "close": 10897.57031,
+      "cloud": -1.0,
+      "supertrend": -1.0
+    },
+    "monthly": {
+      "bar": "2026-12-14T00:00:00",
+      "change": -0.00517,
+      "close": 10888.3,
+      "cloud": 1.0,
+      "kama_sma50_gap": 0.30352,
+      "kama_sma50_previous_gap": 0.33428,
+      "macd_v": 61.95741,
+      "rsi": 47.81648,
+      "supertrend": 1.0
+    },
+    "weekly": {
+      "bar": "2026-12-14T00:00:00",
+      "change": 0.01042,
+      "close": 10888.3,
+      "cloud": -1.0,
+      "ema5_13_bars_since_up": null,
+      "ema5_13_gap": -0.05087,
+      "ema5_8_bars_since_up": null,
+      "ema5_8_gap": -0.01828,
+      "ema9_21_bars_since_up": null,
+      "ema9_21_gap": -0.06489,
+      "kama_sma50_gap": -0.12475,
+      "kama_sma50_previous_gap": -0.12104,
+      "macd_v": -116.5256,
+      "rsi": 35.56461,
+      "supertrend": -1.0
+    }
+  },
+  "session": "2026-12-14",
+  "signals": {
+    "daily_ema5_13": [
+      {
+        "change_5d": 0.0543,
+        "ticker": "ECILC"
+      },
+      {
+        "change_5d": 0.0489,
+        "ticker": "ALTNY"
+      },
+      {
+        "change_5d": 0.03089,
+        "ticker": "BRSAN"
+      },
+      {
+        "change_5d": -0.0098,
+        "ticker": "CCOLA"
+      }
+    ],
+    "daily_ema5_8": [
+      {
+        "change_5d": 0.07167,
+        "ticker": "ISMEN"
+      },
+      {
+        "change_5d": 0.07019,
+        "ticker": "MGROS"
+      },
+      {
+        "change_5d": 0.06406,
+        "ticker": "RYSAS"
+      },
+      {
+        "change_5d": 0.0489,
+        "ticker": "ALTNY"
+      },
+      {
+        "change_5d": 0.03089,
+        "ticker": "BRSAN"
+      },
+      {
+        "change_5d": 0.0273,
+        "ticker": "AEFES"
+      }
+    ],
+    "daily_ema9_21": [
+      {
+        "change_5d": 0.06083,
+        "ticker": "BIMAS"
+      },
+      {
+        "change_5d": 0.05058,
+        "ticker": "GMTAS"
+      }
+    ]
+  },
+  "stocks": {
+    "AHGAZ": {
+      "change_20d": 0.03284,
+      "change_5d": 0.04003,
+      "daily": {
+        "avwap_gap": 0.3588,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.85388,
+        "change": 0.01702,
+        "close": 47.8,
+        "cloud": 1.0,
+        "ema5_13_bars_since_up": 8,
+        "ema5_13_gap": 0.02023,
+        "ema5_8_bars_since_up": 8,
+        "ema5_8_gap": 0.00907,
+        "ema9_21_bars_since_up": 6,
+        "ema9_21_gap": 0.01704,
+        "sma50_gap": 0.04263,
+        "supertrend": 1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.91063,
+        "change": 0.0,
+        "close": 47.82,
+        "cloud": 1.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.10546,
+        "close": 47.8,
+        "cloud": null,
+        "kama_sma50_gap": null,
+        "kama_sma50_previous_gap": null,
+        "macd_v": 153.67918,
+        "rsi": 69.71101,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.01702,
+        "close": 47.8,
+        "cloud": 1.0,
+        "ema5_13_bars_since_up": 34,
+        "ema5_13_gap": 0.03885,
+        "ema5_8_bars_since_up": 16,
+        "ema5_8_gap": 0.01281,
+        "ema9_21_bars_since_up": 33,
+        "ema9_21_gap": 0.07119,
+        "kama_sma50_gap": 0.29347,
+        "kama_sma50_previous_gap": 0.31223,
+        "macd_v": 115.46765,
+        "rsi": 65.19075,
+        "supertrend": 1.0
+      }
+    },
+    "AKSEN": {
+      "change_20d": -0.13338,
+      "change_5d": -0.00081,
+      "daily": {
+        "avwap_gap": -0.05572,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.34878,
+        "change": -0.02694,
+        "close": 61.4,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.00647,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.00106,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.01704,
+        "sma50_gap": -0.0759,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.35205,
+        "change": 0.0,
+        "close": 61.55,
+        "cloud": -1.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": -0.051,
+        "close": 61.4,
+        "cloud": null,
+        "kama_sma50_gap": 0.64824,
+        "kama_sma50_previous_gap": 0.66844,
+        "macd_v": 76.63279,
+        "rsi": 51.20506,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": -0.02694,
+        "close": 61.4,
+        "cloud": 0.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.05892,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.02161,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.073,
+        "kama_sma50_gap": -0.08738,
+        "kama_sma50_previous_gap": -0.08076,
+        "macd_v": -59.3957,
+        "rsi": 39.9885,
+        "supertrend": -1.0
+      }
+    },
+    "ALTNY": {
+      "change_20d": -0.09083,
+      "change_5d": 0.0489,
+      "daily": {
+        "avwap_gap": -0.0123,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.615,
+        "change": 0.02737,
+        "close": 10.51,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": 0,
+        "ema5_13_gap": 0.00085,
+        "ema5_8_bars_since_up": 0,
+        "ema5_8_gap": 0.00254,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.01259,
+        "sma50_gap": -0.04402,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.79663,
+        "change": 0.0,
+        "close": 10.49,
+        "cloud": 0.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.05311,
+        "close": 10.51,
+        "cloud": null,
+        "kama_sma50_gap": null,
+        "kama_sma50_previous_gap": null,
+        "macd_v": -31.86178,
+        "rsi": 34.46102,
+        "supertrend": -1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.02737,
+        "close": 10.51,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.09003,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.03015,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.1237,
+        "kama_sma50_gap": -0.24383,
+        "kama_sma50_previous_gap": -0.24295,
+        "macd_v": -97.06314,
+        "rsi": 37.34616,
+        "supertrend": -1.0
+      }
+    },
+    "BRSAN": {
+      "change_20d": 0.03009,
+      "change_5d": 0.03089,
+      "daily": {
+        "avwap_gap": 0.05791,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.69468,
+        "change": 0.02377,
+        "close": 667.5,
+        "cloud": 0.0,
+        "ema5_13_bars_since_up": 0,
+        "ema5_13_gap": 0.00256,
+        "ema5_8_bars_since_up": 0,
+        "ema5_8_gap": 0.00097,
+        "ema9_21_bars_since_up": 10,
+        "ema9_21_gap": 0.00349,
+        "sma50_gap": 0.02031,
+        "supertrend": 1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.7931,
+        "change": 0.0,
+        "close": 669.0,
+        "cloud": 0.0,
+        "supertrend": -1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": -0.00891,
+        "close": 667.5,
+        "cloud": null,
+        "kama_sma50_gap": 0.13173,
+        "kama_sma50_previous_gap": 0.16036,
+        "macd_v": 58.91135,
+        "rsi": 58.49233,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.02377,
+        "close": 667.5,
+        "cloud": 1.0,
+        "ema5_13_bars_since_up": 3,
+        "ema5_13_gap": 0.00707,
+        "ema5_8_bars_since_up": 2,
+        "ema5_8_gap": 0.00232,
+        "ema9_21_bars_since_up": 19,
+        "ema9_21_gap": 0.0191,
+        "kama_sma50_gap": 0.05095,
+        "kama_sma50_previous_gap": 0.054,
+        "macd_v": 30.03971,
+        "rsi": 54.19219,
+        "supertrend": 1.0
+      }
+    },
+    "DOFRB": {
+      "change_20d": -0.16309,
+      "change_5d": 0.09051,
+      "daily": {
+        "avwap_gap": 0.04441,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.43972,
+        "change": 0.02046,
+        "close": 49.88,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.01449,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.00015,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.04592,
+        "sma50_gap": -0.1336,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.98824,
+        "change": -0.0004,
+        "close": 49.76,
+        "cloud": -1.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.0089,
+        "close": 49.88,
+        "cloud": null,
+        "kama_sma50_gap": null,
+        "kama_sma50_previous_gap": null,
+        "macd_v": null,
+        "rsi": 17.81065,
+        "supertrend": -1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.02046,
+        "close": 49.88,
+        "cloud": null,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.21315,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.07736,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.27001,
+        "kama_sma50_gap": -0.52646,
+        "kama_sma50_previous_gap": -0.52315,
+        "macd_v": -143.22287,
+        "rsi": 29.89549,
+        "supertrend": -1.0
+      }
+    },
+    "EGEEN": {
+      "change_20d": -0.13194,
+      "change_5d": 0.02137,
+      "daily": {
+        "avwap_gap": -0.07359,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.25798,
+        "change": 0.00495,
+        "close": 4062.5,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.02283,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.00811,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.02933,
+        "sma50_gap": -0.07198,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.74576,
+        "change": -0.00729,
+        "close": 4082.5,
+        "cloud": -1.0,
+        "supertrend": -1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": -0.06178,
+        "close": 4062.5,
+        "cloud": null,
+        "kama_sma50_gap": -0.26714,
+        "kama_sma50_previous_gap": -0.23544,
+        "macd_v": -83.74017,
+        "rsi": 35.91724,
+        "supertrend": -1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.00495,
+        "close": 4062.5,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.06545,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.02561,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.08747,
+        "kama_sma50_gap": -0.13151,
+        "kama_sma50_previous_gap": -0.13176,
+        "macd_v": -84.7369,
+        "rsi": 37.59143,
+        "supertrend": -1.0
+      }
+    },
+    "ENERY": {
+      "change_20d": 0.0787,
+      "change_5d": 0.04331,
+      "daily": {
+        "avwap_gap": 0.40757,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.95544,
+        "change": 0.00952,
+        "close": 15.9,
+        "cloud": 1.0,
+        "ema5_13_bars_since_up": 10,
+        "ema5_13_gap": 0.02695,
+        "ema5_8_bars_since_up": 10,
+        "ema5_8_gap": 0.01135,
+        "ema9_21_bars_since_up": 30,
+        "ema9_21_gap": 0.0311,
+        "sma50_gap": 0.11671,
+        "supertrend": 1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.87379,
+        "change": -0.00063,
+        "close": 15.9,
+        "cloud": 1.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.09128,
+        "close": 15.9,
+        "cloud": null,
+        "kama_sma50_gap": null,
+        "kama_sma50_previous_gap": null,
+        "macd_v": 149.73387,
+        "rsi": 78.83768,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.00952,
+        "close": 15.9,
+        "cloud": 1.0,
+        "ema5_13_bars_since_up": 16,
+        "ema5_13_gap": 0.08104,
+        "ema5_8_bars_since_up": 16,
+        "ema5_8_gap": 0.03036,
+        "ema9_21_bars_since_up": 16,
+        "ema9_21_gap": 0.11082,
+        "kama_sma50_gap": 0.27715,
+        "kama_sma50_previous_gap": 0.28154,
+        "macd_v": 150.06602,
+        "rsi": 73.38691,
+        "supertrend": 1.0
+      }
+    },
+    "MPARK": {
+      "change_20d": -0.03241,
+      "change_5d": 0.08942,
+      "daily": {
+        "avwap_gap": 0.04008,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.85018,
+        "change": 0.01819,
+        "close": 447.75,
+        "cloud": 1.0,
+        "ema5_13_bars_since_up": 3,
+        "ema5_13_gap": 0.01401,
+        "ema5_8_bars_since_up": 3,
+        "ema5_8_gap": 0.0081,
+        "ema9_21_bars_since_up": 2,
+        "ema9_21_gap": 0.0088,
+        "sma50_gap": 0.05879,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.85704,
+        "change": 0.00505,
+        "close": 447.5,
+        "cloud": 1.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.08087,
+        "close": 447.75,
+        "cloud": null,
+        "kama_sma50_gap": 0.3868,
+        "kama_sma50_previous_gap": 0.4233,
+        "macd_v": 75.21854,
+        "rsi": 61.43041,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.01819,
+        "close": 447.75,
+        "cloud": 0.0,
+        "ema5_13_bars_since_up": 5,
+        "ema5_13_gap": 0.01378,
+        "ema5_8_bars_since_up": 5,
+        "ema5_8_gap": 0.00756,
+        "ema9_21_bars_since_up": 4,
+        "ema9_21_gap": 0.00786,
+        "kama_sma50_gap": -0.04244,
+        "kama_sma50_previous_gap": -0.04018,
+        "macd_v": 8.56266,
+        "rsi": 54.44083,
+        "supertrend": -1.0
+      }
+    },
+    "TRENJ": {
+      "change_20d": -0.12657,
+      "change_5d": -0.03614,
+      "daily": {
+        "avwap_gap": -0.01383,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.32896,
+        "change": -0.02667,
+        "close": 69.35,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.00715,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.00356,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.01501,
+        "sma50_gap": -0.1116,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": -0.09255,
+        "change": -0.01712,
+        "close": 68.9,
+        "cloud": -1.0,
+        "supertrend": 1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.00289,
+        "close": 69.35,
+        "cloud": null,
+        "kama_sma50_gap": 0.40092,
+        "kama_sma50_previous_gap": 0.45439,
+        "macd_v": 46.53219,
+        "rsi": 47.68012,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": -0.02667,
+        "close": 69.35,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.08552,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.03427,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.09245,
+        "kama_sma50_gap": -0.1697,
+        "kama_sma50_previous_gap": -0.15871,
+        "macd_v": -68.64564,
+        "rsi": 38.47223,
+        "supertrend": -1.0
+      }
+    },
+    "TRGYO": {
+      "change_20d": -0.05559,
+      "change_5d": 0.0349,
+      "daily": {
+        "avwap_gap": -0.06773,
+        "bar": "2026-12-14T00:00:00",
+        "bollinger": 0.4867,
+        "change": 0.03687,
+        "close": 81.55,
+        "cloud": -1.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.00907,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.00189,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.019,
+        "sma50_gap": -0.05007,
+        "supertrend": -1.0
+      },
+      "four_hour": {
+        "bar": "2026-12-14T17:30:00",
+        "bollinger": 0.96434,
+        "change": -0.00184,
+        "close": 81.25,
+        "cloud": -1.0,
+        "supertrend": -1.0
+      },
+      "monthly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.00493,
+        "close": 81.55,
+        "cloud": null,
+        "kama_sma50_gap": 0.6779,
+        "kama_sma50_previous_gap": 0.72626,
+        "macd_v": 144.03458,
+        "rsi": 58.25881,
+        "supertrend": 1.0
+      },
+      "weekly": {
+        "bar": "2026-12-14T00:00:00",
+        "change": 0.03687,
+        "close": 81.55,
+        "cloud": 0.0,
+        "ema5_13_bars_since_up": null,
+        "ema5_13_gap": -0.04092,
+        "ema5_8_bars_since_up": null,
+        "ema5_8_gap": -0.01766,
+        "ema9_21_bars_since_up": null,
+        "ema9_21_gap": -0.03846,
+        "kama_sma50_gap": -0.02888,
+        "kama_sma50_previous_gap": -0.02101,
+        "macd_v": -52.21011,
+        "rsi": 39.7671,
+        "supertrend": -1.0
+      }
+    }
+  }
+}
