@@ -59,21 +59,27 @@ MACRO_LABELS = {
 DISCLAIMER = "Yatırım tavsiyesi değildir."
 TIMEFRAMES = {"monthly": "Aylık", "weekly": "Haftalık", "daily": "Günlük", "four_hour": "4 saatlik"}
 SIGNALS = {
-    "daily_ema5_8": "Hazırlık, günlük EMA-5 > EMA-8",
-    "daily_ema5_13": "Artış, günlük EMA-5 > EMA-13",
-    "daily_ema9_21": "Artış, günlük EMA-9 > EMA-21",
-    "weekly_ema5_8": "Hazırlık, haftalık EMA-5 > EMA-8",
-    "weekly_ema5_13": "Artış, haftalık EMA-5 > EMA-13",
-    "weekly_ema9_21": "Artış, haftalık EMA-9 > EMA-21",
+    "daily_ema5_8": "Günlük EMA-5 > EMA-8 (hazırlık)",
+    "daily_ema5_13": "Günlük EMA-5 > EMA-13 (artış)",
+    "daily_ema9_21": "Günlük EMA-9 > EMA-21 (artış)",
+    "weekly_ema5_8": "Haftalık EMA-5 > EMA-8 (hazırlık)",
+    "weekly_ema5_13": "Haftalık EMA-5 > EMA-13 (artış)",
+    "weekly_ema9_21": "Haftalık EMA-9 > EMA-21 (artış)",
     "weekly_kama_near": "Haftalık KAMA-10, SMA-50'ye alttan yaklaşıyor",
 }
-SIGNAL_NAMES = (6, 3, 1)       # names per signal; fewer when the message gets too long
+SIGNAL_NAMES = (6, 3, 1, 0)    # names per signal; fewer, then only a count, when the message gets too long
 RECENT_CROSS_BARS = 2          # a stock's own line mentions crosses at most this old
 KAMA_NEAR = 0.05
+BULLET = "• "
+SECTION_MARKS = tuple("📡📊🚫👀🔔📋⚙")
 
 
 class TelegramError(RuntimeError):
     """The message could not be delivered. Never contains the bot token."""
+
+
+def _bullets(items: list[str]) -> list[str]:
+    return [BULLET + item for item in items if item]
 
 
 def _date(session: str) -> str:
@@ -100,25 +106,25 @@ def _feature_label(feature: str) -> str:
     return feature
 
 
-def _reasons(item: dict) -> str:
-    """"lehine: ..." are factors that raised this stock's rank, "aleyhine: ..." lowered it."""
+def _reasons(item: dict) -> list[str]:
+    """"Lehine: ..." are factors that raised this stock's rank, "Aleyhine: ..." lowered it."""
     reasons = item.get("reasons") or []
     supporting = [_feature_label(r["feature"]) for r in reasons if r["direction"] == "up"]
     opposing = [_feature_label(r["feature"]) for r in reasons if r["direction"] != "up"]
     parts = []
     if supporting:
-        parts.append("lehine: " + ", ".join(supporting))
+        parts.append("Lehine: " + ", ".join(supporting))
     if opposing:
-        parts.append("aleyhine: " + ", ".join(opposing))
-    return " · ".join(parts)
+        parts.append("Aleyhine: " + ", ".join(opposing))
+    return parts
 
 
 def _news_line(news: dict | None) -> str:
-    """"haber: olumlu (+0,45, 5 başlık)"; empty when the score is unknown."""
+    """"Haber: olumlu (+0,45, 5 başlık)"; empty when the score is unknown."""
     if not news or news.get("status") != "scored":
         return ""
     score = news["score"]
-    return f"haber: {sentiment_word(score)} ({score:+.2f}, {news['count']} başlık)".replace(".", ",", 1)
+    return f"Haber: {sentiment_word(score)} ({score:+.2f}, {news['count']} başlık)".replace(".", ",", 1)
 
 
 def _mark(check: dict | None) -> str:
@@ -127,59 +133,69 @@ def _mark(check: dict | None) -> str:
     return "✓" if check.get("ok") else "✗"
 
 
-def _unproven_line(simulated: dict | None) -> str:
+def _against_all(value: float | None, decimals: int, signed: bool) -> str:
+    """The same number for every eligible stock, so a list's record can be judged."""
+    return "" if value is None else f" (tüm hisselerde {_percent(value, decimals, signed)})"
+
+
+def _avoid_record(title: str, window: dict) -> list[str]:
+    return [
+        f"{title} ({_thousands(window['avoid_count'])} hisse)",
+        *_bullets([
+            f"Endeksin gerisinde kalan: {_percent(window['avoid_hit_rate'], 0, signed=False)}"
+            + _against_all(window.get("all_trailed_rate"), 0, False),
+            f"Ortalama: {_percent(window['avoid_mean_excess'])}"
+            + _against_all(window.get("all_mean_excess"), 2, True),
+        ]),
+        "",
+    ]
+
+
+def _watch_record(live: dict) -> list[str]:
+    if not live.get("recommendations"):
+        return ["İzleme listesi, canlı", *_bullets(["Henüz notlanan yok (5 işlem günü sonra notlanır)"]), ""]
+    trailed = live.get("all_trailed_rate")
+    return [
+        f"İzleme listesi, canlı ({live['recommendations']} hisse)",
+        *_bullets([
+            f"Endeksi geçen: {_percent(live['hit_rate'], 0, signed=False)}"
+            + _against_all(None if trailed is None else 1 - trailed, 0, False),
+            f"Ortalama: {_percent(live['mean_excess'])}" + _against_all(live.get("all_mean_excess"), 2, True),
+        ]),
+        "",
+    ]
+
+
+def _watch_simulation(simulated: dict | None) -> list[str]:
     net = (simulated or {}).get("top5_net_of_cost") or {}
-    if net.get("days") and net.get("mean_top_excess") is not None:
-        text = (
-            "⚠️ İzleme listesi kanıtlanmadı. Simülasyonda ilk 5 seçim "
-            f"{net['days']} seans boyunca 5 günde endekse göre ortalama "
-            f"{_percent(net['mean_top_excess'])} getirdi (maliyet düşülmüş); "
-            f"kazanan gün oranı {_percent(net['hit_rate'], 0, signed=False)}."
-        )
-        spread = net.get("mean_quintile_spread")
-        if spread is not None and spread > 0:
-            text += (
-                " Sıralamanın geneli daha tutarlı: en iyi beşte birlik dilim, en kötü "
-                f"beşte birliği ortalama {_percent(spread)} geçti."
-            )
-        elif spread is not None:
-            text += (
-                " Sıralamanın geneli de işe yaramadı: en iyi beşte birlik dilim, en kötü "
-                f"beşte birlikten ortalama {_percent(spread)} farklı getirdi."
-            )
-        return text
-    return "⚠️ İzleme listesi kanıtlanmadı; canlı karne birikene kadar deneme amaçlıdır."
+    if not net.get("days") or net.get("mean_top_excess") is None:
+        return []
+    items = [
+        f"Ortalama: {_percent(net['mean_top_excess'])} (maliyet düşülmüş)",
+        f"Kazanan gün: {_percent(net['hit_rate'], 0, signed=False)}",
+    ]
+    spread = net.get("mean_quintile_spread")
+    if spread is not None and spread > 0:
+        items.append(f"Sıralamanın geneli daha tutarlı: en iyi beşte bir, en kötüyü {_percent(spread)} geçti")
+    elif spread is not None:
+        items.append(f"Sıralamanın geneli de işe yaramadı: en iyi ile en kötü beşte birin farkı {_percent(spread)}")
+    return [f"İzleme listesi, simülasyon ({net['days']} seans)", *_bullets(items), ""]
 
 
-def _baseline(window: dict, beat: bool = False) -> str:
-    """The same two numbers for every eligible stock, so a list's record can be judged."""
-    trailed, mean = window.get("all_trailed_rate"), window.get("all_mean_excess")
-    if trailed is None or mean is None:
-        return ""
-    rate = 1 - trailed if beat else trailed
-    return f" (tüm uygun hisselerde {_percent(rate, 0, signed=False)} ve {_percent(mean)})"
-
-
-def _avoid_line(simulated: dict | None, live: dict | None) -> str:
-    """Track record of the avoid list: simulated, then live once graded."""
-    parts = []
-    sim = ((simulated or {}).get("windows") or {}).get("all") or {}
-    if sim.get("avoid_count") and sim.get("avoid_hit_rate") is not None:
-        parts.append(
-            f"Simülasyonda bu listeye giren {_thousands(sim['avoid_count'])} hisseden endeksin "
-            f"gerisinde kalan oranı {_percent(sim['avoid_hit_rate'], 0, signed=False)} "
-            f"· 5 günde ort. {_percent(sim['avoid_mean_excess'])}{_baseline(sim)}."
-        )
-    window = ((live or {}).get("windows") or {}).get("60") or {}
-    if window.get("avoid_count") and window.get("avoid_hit_rate") is not None:
-        parts.append(
-            f"Canlı (son 60 seans): {window['avoid_count']} hisse · "
-            f"endeksin gerisinde kalan {_percent(window['avoid_hit_rate'], 0, signed=False)} · "
-            f"ort. {_percent(window['avoid_mean_excess'])}{_baseline(window)}"
-        )
-    else:
-        parts.append("Canlı karnesi: henüz notlanan yok.")
-    return " ".join(parts)
+def _record_lines(simulated: dict | None, live: dict | None, avoiding: bool) -> list[str]:
+    """Track record of both lists, live results first."""
+    now = ((live or {}).get("windows") or {}).get("60") or {}
+    replay = ((simulated or {}).get("windows") or {}).get("all") or {}
+    lines = ["📋 Karne (5 günde, endekse göre)", ""]
+    if avoiding:
+        if now.get("avoid_count") and now.get("avoid_hit_rate") is not None:
+            lines += _avoid_record("Uzak durulacaklar, canlı", now)
+        else:
+            lines += ["Uzak durulacaklar, canlı", *_bullets(["Henüz notlanan yok"]), ""]
+        if replay.get("avoid_count") and replay.get("avoid_hit_rate") is not None:
+            lines += _avoid_record("Uzak durulacaklar, simülasyon", replay)
+    lines += _watch_record(now) + _watch_simulation(simulated)
+    return lines + ["⚠️ İzleme listesi kanıtlanmadı, deneme amaçlıdır.", ""]
 
 
 def _side(gap: float) -> str:
@@ -198,13 +214,13 @@ def _band(position: float) -> str:
     return "üst yarıda" if position >= 0.5 else "alt yarıda"
 
 
-def _trend_parts(chart: dict) -> list[str]:
+def _trend_part(chart: dict) -> str:
     parts = []
     if chart.get("supertrend") is not None:
         parts.append("Supertrend " + ("yukarı" if chart["supertrend"] > 0 else "aşağı"))
     if chart.get("cloud") is not None:
         parts.append({1: "bulutun üstünde", 0: "bulutun içinde", -1: "bulutun altında"}[int(chart["cloud"])])
-    return parts
+    return ", ".join(parts)
 
 
 def _kama_part(chart: dict) -> str:
@@ -224,67 +240,65 @@ def _index_lines(charts: dict | None) -> list[str]:
         return []
     closed = charts.get("closed") or {}
     close = f"{index['daily']['close']:,.0f}".replace(",", ".")
-    lines = [f"📊 BIST 100: {close}"]
+    lines = [f"📊 BIST 100: {close}", ""]
     for name, label in TIMEFRAMES.items():
         chart = index.get(name)
         if not chart:
             continue
-        change = "" if chart.get("change") is None else _percent(chart["change"])
-        if name == "monthly" and not closed.get(name, True):
-            change += " (ay sürüyor)"
-        if name == "weekly" and not closed.get(name, True):
-            change += " (hafta sürüyor)"
-        parts = [change] * bool(change) + _trend_parts(chart)
+        title = label
+        if name in ("monthly", "weekly") and not closed.get(name, True):
+            title += " (ay sürüyor)" if name == "monthly" else " (hafta sürüyor)"
+        if chart.get("change") is not None:
+            title += f": {_percent(chart['change'])}"
+        items = [_trend_part(chart)]
         if chart.get("ema5_8_gap") is not None and chart.get("ema5_13_gap") is not None:
             over_8, over_13 = _side(chart["ema5_8_gap"]), _side(chart["ema5_13_gap"])
-            parts.append(f"EMA-5, EMA-8 ve EMA-13'ün {over_8}" if over_8 == over_13
+            items.append(f"EMA-5, EMA-8 ve EMA-13'ün {over_8}" if over_8 == over_13
                          else f"EMA-5, EMA-8'in {over_8} ama EMA-13'ün {over_13}")
         if chart.get("ema9_21_gap") is not None:
-            parts.append(f"EMA-9, EMA-21'in {_side(chart['ema9_21_gap'])}")
+            items.append(f"EMA-9, EMA-21'in {_side(chart['ema9_21_gap'])}")
         if chart.get("sma50_gap") is not None:
-            parts.append(f"SMA-50'nin {_distance(chart['sma50_gap'])}")
+            items.append(f"SMA-50'nin {_distance(chart['sma50_gap'])}")
         if chart.get("avwap_gap") is not None:
-            parts.append(f"AVWAP'ın {_distance(chart['avwap_gap'])}")
+            items.append(f"AVWAP'ın {_distance(chart['avwap_gap'])}")
         if chart.get("bollinger") is not None:
-            parts.append(f"BB {_band(chart['bollinger'])}")
-        if chart.get("kama_sma50_gap") is not None:
-            parts.append(_kama_part(chart))
-        if chart.get("rsi") is not None:
-            parts.append(f"RSI {chart['rsi']:.0f}")
-        if chart.get("macd_v") is not None:
-            parts.append(f"MACD-V {chart['macd_v']:.0f}")
-        lines.append(f"{label}: " + " · ".join(parts))
-    return lines + [""]
+            items.append(f"Bollinger: {_band(chart['bollinger'])}")
+        items.append(_kama_part(chart))
+        strength = [f"{text} {chart[key]:.0f}" for key, text in (("rsi", "RSI"), ("macd_v", "MACD-V"))
+                    if chart.get(key) is not None]
+        items.append(", ".join(strength))
+        lines += [title, *_bullets(items), ""]
+    return lines
 
 
-def _change_parts(stock: dict) -> list[str]:
-    return [f"{days} gün {_percent(stock[key], 1)}"
-            for days, key in ((5, "change_5d"), (20, "change_20d")) if stock.get(key) is not None]
+def _change_part(stock: dict) -> str:
+    return " · ".join(f"{days} gün {_percent(stock[key], 1)}"
+                      for days, key in ((5, "change_5d"), (20, "change_20d")) if stock.get(key) is not None)
 
 
-def _avoid_chart(stock: dict | None) -> str:
+def _avoid_chart(stock: dict | None) -> list[str]:
     if not stock:
-        return ""
-    parts = _change_parts(stock)
+        return []
+    parts = [_change_part(stock)]
     gap = stock["daily"].get("avwap_gap")
     if gap is not None and gap < 0:
         parts.append(f"AVWAP'ın {_distance(gap)}")
-    return " · ".join(parts)
+    return parts
 
 
-def _watch_chart(stock: dict | None) -> str:
+def _watch_chart(stock: dict | None) -> list[str]:
     if not stock:
-        return ""
+        return []
     daily, weekly = stock["daily"], stock.get("weekly") or {}
-    parts = _change_parts(stock) + _trend_parts(daily)
+    parts = [_change_part(stock), _trend_part(daily)]
     if daily.get("avwap_gap") is not None:
         parts.append(f"AVWAP'ın {_side(daily['avwap_gap'])}")
     bands = [f"{label} {_band(chart['bollinger'])}"
-             for label, chart in (("günlük", daily), ("4s", stock.get("four_hour") or {}))
+             for label, chart in (("günlük", daily), ("4 saatlik", stock.get("four_hour") or {}))
              if chart.get("bollinger") is not None]
     if bands:
-        parts.append("BB " + ", ".join(bands))
-    for label, chart, unit in (("günlük", daily, "gün"), ("haftalık", weekly, "hafta")):
+        parts.append("Bollinger: " + ", ".join(bands))
+    for label, chart, unit in (("Günlük", daily, "gün"), ("Haftalık", weekly, "hafta")):
         for key, text in (("ema9_21", "EMA-9, EMA-21'i"), ("ema5_13", "EMA-5, EMA-13'ü"),
                           ("ema5_8", "EMA-5, EMA-8'i")):
             since = chart.get(f"{key}_bars_since_up")
@@ -293,8 +307,8 @@ def _watch_chart(stock: dict | None) -> str:
                 parts.append(f"{label} {text} {when} yukarı kesti")
                 break  # the slowest pair that crossed says the most
     if weekly.get("kama_sma50_gap") is not None and abs(weekly["kama_sma50_gap"]) < KAMA_NEAR:
-        parts.append("haftalık " + _kama_part(weekly))
-    return " · ".join(parts)
+        parts.append("Haftalık " + _kama_part(weekly))
+    return parts
 
 
 def _signal_lines(charts: dict | None, avoided: set[str], most: int) -> list[str]:
@@ -307,40 +321,24 @@ def _signal_lines(charts: dict | None, avoided: set[str], most: int) -> list[str
             warning = " ⚠️" if item["ticker"] in avoided else ""
             marked = marked or bool(warning)
             names.append(f"{item['ticker']}{change}{warning}")
+        if len(items) > most:
+            names.append(f"ve {len(items) - most} hisse daha" if most else f"{len(items)} hisse")
         if names:
-            more = f" ve {len(items) - most} hisse daha" if len(items) > most else ""
-            lines.append(f"{label}: " + ", ".join(names) + more)
+            lines += [label, *_bullets(names), ""]
     if not lines:
         return []
-    note = "Geçmişte EMA kesişimlerinden sonra hisseler ortalamadan farklı gitmedi; tek başına al sinyali değil."
     if marked:
-        note = "⚠️ hisse aynı zamanda uzak durulacaklar listesinde. " + note
-    return ["🔔 Yeni kesişimler (yanında 5 günlük değişim, çok yükselen önde):", *lines, f"({note})", ""]
+        lines.append("⚠️ Hisse aynı zamanda uzak durulacaklar listesinde.")
+    lines.append("Geçmişte EMA kesişimlerinden sonra hisseler ortalamadan farklı gitmedi; tek başına al sinyali değil.")
+    return ["🔔 Yeni kesişimler (yanında 5 günlük değişim)", "", *lines, ""]
 
 
-def _ranked_lines(items: list[dict], headlines: dict, chart_line: Callable[[str], str]) -> list[str]:
+def _ranked_lines(items: list[dict], headlines: dict, chart: Callable[[str], list[str]]) -> list[str]:
     lines = []
     for item in items:
-        reasons = _reasons(item)
-        lines.append(f"{item['rank']}. {item['ticker']}" + (f" — {reasons}" if reasons else ""))
-        chart = chart_line(item["ticker"])
-        if chart:
-            lines.append(f"   {chart}")
-        mood = _news_line(headlines.get(item["ticker"]))
-        if mood:
-            lines.append(f"   {mood}")
+        details = [*chart(item["ticker"]), *_reasons(item), _news_line(headlines.get(item["ticker"]))]
+        lines += [f"{item['rank']}. {item['ticker']}", *_bullets(details), ""]
     return lines
-
-
-def _live_line(live: dict | None) -> str:
-    window = ((live or {}).get("windows") or {}).get("60") or {}
-    if not window.get("recommendations"):
-        return "İzleme listesi canlı karnesi: henüz notlanan yok (5 işlem günü sonra notlanır)."
-    return (
-        f"İzleme listesi canlı karnesi (son 60 seans): {window['recommendations']} hisse · "
-        f"isabet {_percent(window['hit_rate'], 0, signed=False)} · "
-        f"ort. fazla getiri {_percent(window['mean_excess'])}{_baseline(window, beat=True)}"
-    )
 
 
 def _model_lines(model: dict) -> list[str]:
@@ -353,7 +351,7 @@ def _model_lines(model: dict) -> list[str]:
     else:
         status = "henüz eğitilmiş model yok"
     marks = (
-        f"veri {_mark(checks.get('data'))} · sağlık {_mark(checks.get('health'))} · "
+        f"veri {_mark(checks.get('data'))}, sağlık {_mark(checks.get('health'))}, "
         f"kayma {_mark(checks.get('drift'))}"
     )
     return [f"Model: {status}", f"Kontroller: {marks}"]
@@ -364,23 +362,23 @@ def _data_line(quality: dict | None) -> list[str]:
         return ["Veri: kalite raporu bulunamadı."]
     reasons = quality.get("reasons") or {}
     lines = [
-        f"Veri: {quality.get('tickers', 0)} hisse · {reasons.get('eligible', 0)} uygun · "
-        f"{len(quality.get('quarantined') or {})} karantina · "
-        f"{reasons.get('erratic', 0)} düzensiz · {reasons.get('low_liquidity', 0)} düşük hacim"
+        f"Veri: {quality.get('tickers', 0)} hisse, {reasons.get('eligible', 0)} uygun",
+        f"Elenenler: {len(quality.get('quarantined') or {})} karantina, "
+        f"{reasons.get('erratic', 0)} düzensiz, {reasons.get('low_liquidity', 0)} düşük hacim",
     ]
     sources = quality.get("exclusion_sources") or {}
     if quality.get("universe_from"):
-        lines.append(f"Uyarı: hisse listesi alınamadı, {_date(quality['universe_from'])} "
+        lines.append(f"⚠️ Hisse listesi alınamadı, {_date(quality['universe_from'])} "
                      "listesi kullanıldı.")
     if sources.get("measures") == "failed":
-        lines.append("Uyarı: tedbir listesi alınamadı, son başarılı liste kullanıldı.")
+        lines.append("⚠️ Tedbir listesi alınamadı, son başarılı liste kullanıldı.")
     if sources.get("kap_markets") == "failed":
-        lines.append("Uyarı: KAP pazar bilgisi alınamadı, son başarılı liste kullanıldı.")
+        lines.append("⚠️ KAP pazar bilgisi alınamadı, son başarılı liste kullanıldı.")
     if quality.get("source_lag"):
-        lines.append("Uyarı: Yahoo bu seansın fiyatlarını henüz yayınlamamıştı; "
+        lines.append("⚠️ Yahoo bu seansın fiyatlarını henüz yayınlamamıştı; "
                      "karantinadaki hisselerin çoğu bu yüzden eksik.")
     if quality.get("training_allowed") is False:
-        lines.append("Uyarı: veri sorunları yüzünden bugün eğitim yapılmadı.")
+        lines.append("⚠️ Veri sorunları yüzünden bugün eğitim yapılmadı.")
     return lines
 
 
@@ -419,13 +417,12 @@ def _compose(
     signal_names: int,
 ) -> str:
     session = (daily or {}).get("session") or (quality or {}).get("session") or session
-    lines = [f"📡 BIST Jarvis — {_date(session)} kapanışı", ""]
+    lines = [f"📡 BIST Jarvis, {_date(session)} kapanışı", ""]
 
     if daily is None:
         lines += ["Bugün için model sonucu üretilemedi (veri ya da eğitim adımı tamamlanmadı).", ""]
-        lines += _data_line(quality) if quality else []
-        lines += ["", DISCLAIMER]
-        return "\n".join(lines)
+        lines += ["⚙️ Veri", *_bullets(_data_line(quality)), ""] if quality else []
+        return "\n".join(lines + [DISCLAIMER])
 
     model = daily.get("model") or {}
     health = (model.get("checks") or {}).get("health") or {}
@@ -435,17 +432,16 @@ def _compose(
     stocks = (charts or {}).get("stocks") or {}
     lines += _index_lines(charts)
     if bottom:
-        lines.append(f"🚫 Uzak durulacaklar (modelin en zayıf gördüğü {len(bottom)} hisse):")
+        lines += [f"🚫 Uzak durulacaklar (modelin en zayıf gördüğü {len(bottom)} hisse)", ""]
         lines += _ranked_lines(bottom, headlines, lambda ticker: _avoid_chart(stocks.get(ticker)))
-        lines += [_avoid_line(simulated, live), ""]
     if recommendations:
-        lines.append(f"👀 İzleme listesi (grafiğe bakılacak {len(recommendations)} aday, al sinyali değil):")
+        lines += [f"👀 İzleme listesi ({len(recommendations)} aday, al sinyali değil)", ""]
         lines += _ranked_lines(recommendations, headlines, lambda ticker: _watch_chart(stocks.get(ticker)))
     if bottom or recommendations:
-        lines.append("(lehine/aleyhine: modelin sıralamasını en çok etkileyen etkenler)")
+        lines.append("Lehine ve aleyhine: modelin sıralamasını en çok etkileyen etkenler.")
         if any(_news_line(headlines.get(item["ticker"])) for item in bottom + recommendations):
-            lines.append("(haber: son başlıkların Türkçe BERT ile duygu skoru, −1 ile +1; "
-                         "modelin sırasına katılmaz)")
+            lines.append("Haber: son başlıkların Türkçe BERT ile duygu skoru, −1 ile +1; "
+                         "modelin sırasına katılmaz.")
     elif health.get("ok") is False:
         lines.append("Bugün liste yok: model sağlık kontrolünü geçemedi.")
     else:
@@ -453,11 +449,24 @@ def _compose(
 
     lines.append("")
     lines += _signal_lines(charts, {item["ticker"] for item in bottom}, signal_names)
-    lines += [_unproven_line(simulated), _live_line(live), ""]
-    lines += _model_lines(model)
-    lines += _data_line(quality)
-    lines += ["", DISCLAIMER]
-    return "\n".join(lines)
+    lines += _record_lines(simulated, live, avoiding=bool(bottom))
+    lines += ["⚙️ Model ve veri", *_bullets(_model_lines(model) + _data_line(quality)), ""]
+    return "\n".join(lines + [DISCLAIMER])
+
+
+def bold_entities(text: str) -> list[dict]:
+    """Telegram formatting for section titles and for each line that heads a bullet list.
+
+    Offsets instead of HTML marks: the text stays plain and needs no escaping.
+    """
+    lines = text.split("\n")
+    entities, offset = [], 0
+    for number, line in enumerate(lines):
+        heads = number + 1 < len(lines) and lines[number + 1].startswith(BULLET)
+        if line.startswith(SECTION_MARKS) or (heads and line and not line.startswith(BULLET)):
+            entities.append({"type": "bold", "offset": offset, "length": _length(line)})
+        offset += _length(line) + 1
+    return entities
 
 
 def send(token: str, chat_id: str, text: str, post: Callable = requests.post) -> int:
@@ -467,7 +476,8 @@ def send(token: str, chat_id: str, text: str, post: Callable = requests.post) ->
     try:
         response = post(
             f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": text, "disable_web_page_preview": True},
+            json={"chat_id": chat_id, "text": text, "entities": bold_entities(text),
+                  "disable_web_page_preview": True},
             timeout=(5, 25),
         )
     except Exception as error:

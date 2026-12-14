@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from jarvis.notify import run as notify
-from jarvis.telegram import TelegramError, format_message, send
+from jarvis.telegram import TelegramError, bold_entities, format_message, send
 
 DAILY = {
     "session": "2026-11-16",
@@ -54,9 +54,8 @@ SIMULATED = {
 def test_message_lists_recommendations_with_reasons():
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
     lines = text.splitlines()
-    assert lines[0] == "📡 BIST Jarvis — 16 Kasım 2026 kapanışı"
-    assert "1. ARCLK — lehine: para akışı (CMF), oynaklık (ATR)" in text
-    assert "2. TSPOR" in text and "2. TSPOR —" not in text
+    assert lines[0] == "📡 BIST Jarvis, 16 Kasım 2026 kapanışı"
+    assert "1. ARCLK\n• Lehine: para akışı (CMF), oynaklık (ATR)\n\n2. TSPOR\n\n" in text
     assert lines[-1] == "Yatırım tavsiyesi değildir."
     assert len(text) < 4096
 
@@ -67,29 +66,29 @@ def test_reasons_separate_supporting_and_opposing_factors():
         {"feature": "CMF_20", "direction": "up"}, {"feature": "macro_VIX_1d_lag", "direction": "down"},
     ]
     text = format_message(daily, QUALITY, LIVE_EMPTY, SIMULATED)
-    assert "1. ARCLK — lehine: para akışı (CMF) · aleyhine: VIX" in text
+    assert "1. ARCLK\n• Lehine: para akışı (CMF)\n• Aleyhine: VIX" in text
     assert "↑" not in text and "↓" not in text
 
 
 def test_message_states_that_the_model_is_unproven():
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
     assert "İzleme listesi kanıtlanmadı" in text
-    assert "245 seans" in text and "%+0,04" in text and "kazanan gün oranı %47" in text
+    assert "İzleme listesi, simülasyon (245 seans)\n• Ortalama: %+0,04 (maliyet düşülmüş)\n• Kazanan gün: %47" in text
     assert "'inde" not in text
 
 
 def test_message_live_scorecard_empty_and_filled():
     empty = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
-    assert "İzleme listesi canlı karnesi: henüz notlanan yok" in empty
+    assert "İzleme listesi, canlı\n• Henüz notlanan yok" in empty
     filled = format_message(DAILY, QUALITY, LIVE_FILLED, SIMULATED)
-    assert "İzleme listesi canlı karnesi (son 60 seans): 40 hisse · isabet %58 · ort. fazla getiri %+0,81" in filled
+    assert "İzleme listesi, canlı (40 hisse)\n• Endeksi geçen: %58\n• Ortalama: %+0,81" in filled
 
 
 def test_message_data_and_model_lines():
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
-    assert "Veri: 629 hisse · 89 uygun · 3 karantina · 61 düzensiz · 374 düşük hacim" in text
+    assert "• Veri: 629 hisse, 89 uygun\n• Elenenler: 3 karantina, 61 düzensiz, 374 düşük hacim" in text
     assert "Model: bugün yeniden eğitildi (126.481 satır)" in text
-    assert "veri ✓ · sağlık ✓ · kayma ✓" in text
+    assert "• Kontroller: veri ✓, sağlık ✓, kayma ✓" in text
 
 
 def test_message_when_health_check_fails():
@@ -113,7 +112,7 @@ def test_message_when_weights_were_kept():
 def test_message_warns_about_failed_exclusion_source():
     quality = dict(QUALITY, exclusion_sources={"kap_markets": "ok", "measures": "failed"})
     text = format_message(DAILY, quality, LIVE_EMPTY, SIMULATED)
-    assert "tedbir listesi alınamadı" in text
+    assert "⚠️ Tedbir listesi alınamadı" in text
 
 
 def test_message_explains_a_late_price_source():
@@ -131,7 +130,7 @@ def test_message_without_daily_result():
 
 def test_message_without_simulation():
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, None)
-    assert "İzleme listesi kanıtlanmadı" in text and "seans boyunca" not in text
+    assert "İzleme listesi kanıtlanmadı" in text and "simülasyon" not in text
 
 
 class Response:
@@ -153,7 +152,7 @@ def test_send_posts_plain_text_to_the_bot_api():
     assert send("TOKEN", "42", "merhaba", post=post) == 7
     url, payload = calls[0]
     assert url == "https://api.telegram.org/botTOKEN/sendMessage"
-    assert payload == {"chat_id": "42", "text": "merhaba", "disable_web_page_preview": True}
+    assert payload == {"chat_id": "42", "text": "merhaba", "entities": [], "disable_web_page_preview": True}
 
 
 def test_send_raises_without_leaking_the_token():
@@ -226,9 +225,9 @@ def test_ranked_feature_reads_like_the_feature_it_ranks():
 def test_message_lists_the_bottom_of_the_ranking_when_present():
     daily = {**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}, {"ticker": "YYY", "rank": 88}]}
     text = format_message(daily, QUALITY, LIVE_EMPTY, SIMULATED)
-    assert "🚫 Uzak durulacaklar (modelin en zayıf gördüğü 2 hisse):" + chr(10) + "89. ZZZ" + chr(10) + "88. YYY" in text
-    assert text.index("Uzak durulacaklar") < text.index("İzleme listesi (")
-    assert "Canlı karnesi: henüz notlanan yok." in text
+    assert "🚫 Uzak durulacaklar (modelin en zayıf gördüğü 2 hisse)\n\n89. ZZZ\n\n88. YYY\n" in text
+    assert text.index("🚫") < text.index("👀")
+    assert "Uzak durulacaklar, canlı\n• Henüz notlanan yok" in text
     assert "Uzak durulacaklar" not in format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
 
 
@@ -239,22 +238,22 @@ def test_avoid_list_shows_its_simulated_and_live_record():
     live = {**LIVE_FILLED, "windows": {**LIVE_FILLED["windows"], "60": {**LIVE_FILLED["windows"]["60"],
             "avoid_count": 40, "avoid_hit_rate": 0.7, "avoid_mean_excess": -0.012}}}
     text = format_message(daily, QUALITY, live, simulated)
-    assert "89. ZZZ — aleyhine: oynaklık (ATR)" in text
-    assert "Simülasyonda bu listeye giren 1.225 hisseden endeksin gerisinde kalan oranı %66 · 5 günde ort. %-1,86." in text
-    assert "Canlı (son 60 seans): 40 hisse · endeksin gerisinde kalan %70 · ort. %-1,20" in text
+    assert "89. ZZZ\n• Aleyhine: oynaklık (ATR)" in text
+    assert "Uzak durulacaklar, simülasyon (1.225 hisse)\n• Endeksin gerisinde kalan: %66\n• Ortalama: %-1,86\n" in text
+    assert "Uzak durulacaklar, canlı (40 hisse)\n• Endeksin gerisinde kalan: %70\n• Ortalama: %-1,20\n" in text
 
 
 def test_unproven_line_adds_the_quintile_spread_when_known():
     simulated = {"top5_net_of_cost": {**SIMULATED["top5_net_of_cost"], "mean_quintile_spread": 0.0095}}
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, simulated)
-    assert "en kötü beşte birliği ortalama %+0,95 geçti" in text
+    assert "en iyi beşte bir, en kötüyü %+0,95 geçti" in text
     assert "beşte bir" not in format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
 
 
 def test_unproven_line_does_not_praise_a_failed_ranking():
     simulated = {"top5_net_of_cost": {**SIMULATED["top5_net_of_cost"], "mean_quintile_spread": -0.003}}
     text = format_message(DAILY, QUALITY, LIVE_EMPTY, simulated)
-    assert "daha tutarlı" not in text and "geçti" not in text.split("İzleme listesi kanıtlanmadı")[1].split("İzleme listesi canlı")[0][-80:]
+    assert "daha tutarlı" not in text and "geçti" not in text
     assert "Sıralamanın geneli de işe yaramadı" in text and "%-0,30" in text
 
 
@@ -262,10 +261,10 @@ def test_message_shows_headline_sentiment_under_each_scored_pick():
     first = DAILY["recommendations"][0]["ticker"]
     daily = {**DAILY, "news": {first: {"status": "scored", "score": 0.45, "count": 5, "headlines": []}}}
     text = format_message(daily, QUALITY, LIVE_EMPTY, SIMULATED)
-    assert "   haber: olumlu (+0,45, 5 başlık)" in text
+    assert "• Haber: olumlu (+0,45, 5 başlık)" in text
     assert "duygu skoru" in text
     plain = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
-    assert "haber:" not in plain and "duygu skoru" not in plain
+    assert "Haber:" not in plain and "duygu skoru" not in plain
 
 
 
@@ -291,21 +290,21 @@ def test_message_reads_the_index_and_the_listed_charts():
     daily = {**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}]}
     text = format_message(daily, QUALITY, LIVE_EMPTY, SIMULATED, charts=CHARTS)
     assert "📊 BIST 100: 10.776" in text
-    assert "Günlük: %-0,59 · Supertrend aşağı · bulutun altında · EMA-5, EMA-8'in üstünde ama EMA-13'ün altında" in text
-    assert "Haftalık: %-0,59 (hafta sürüyor)" in text
-    assert "KAMA-10, SMA-50'nin %12,0 altında, uzaklaşıyor · RSI 34 · MACD-V -113" in text
-    assert "4 saatlik: %-0,59 · Supertrend aşağı · bulutun altında · BB üst bandın dışında" in text
-    assert "5 gün %+4,2 · 20 gün %-1,0 · Supertrend yukarı · bulutun içinde" in text
-    assert "günlük EMA-5, EMA-13'ü 1 gün önce yukarı kesti" in text and "EMA-8'i yeni" not in text
-    assert "haftalık KAMA-10, SMA-50'nin %2,0 altında, yaklaşıyor" in text
-    assert "5 gün %-5,0 · AVWAP'ın %9,6 altında" in text
-    assert "T5 %+5,0 ve 3 hisse daha" in text
+    assert "Günlük: %-0,59\n• Supertrend aşağı, bulutun altında\n• EMA-5, EMA-8'in üstünde ama EMA-13'ün altında\n" in text
+    assert "Haftalık (hafta sürüyor): %-0,59\n" in text
+    assert "• KAMA-10, SMA-50'nin %12,0 altında, uzaklaşıyor\n• RSI 34, MACD-V -113" in text
+    assert "4 saatlik: %-0,59\n• Supertrend aşağı, bulutun altında\n• Bollinger: üst bandın dışında" in text
+    assert "• 5 gün %+4,2 · 20 gün %-1,0\n• Supertrend yukarı, bulutun içinde\n" in text
+    assert "• Günlük EMA-5, EMA-13'ü 1 gün önce yukarı kesti" in text and "EMA-8'i yeni" not in text
+    assert "• Haftalık KAMA-10, SMA-50'nin %2,0 altında, yaklaşıyor" in text
+    assert "• 5 gün %-5,0\n• AVWAP'ın %9,6 altında" in text
+    assert "• T5 %+5,0\n• ve 3 hisse daha" in text
 
 
 def test_signal_also_on_the_avoid_list_is_marked():
     charts = {"signals": {"daily_ema5_13": [{"ticker": "ZZZ", "change_5d": 0.01}]}}
     text = format_message({**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}]}, QUALITY, LIVE_EMPTY, SIMULATED, charts=charts)
-    assert "Artış, günlük EMA-5 > EMA-13: ZZZ %+1,0 ⚠️" in text
+    assert "Günlük EMA-5 > EMA-13 (artış)\n• ZZZ %+1,0 ⚠️" in text
     assert "uzak durulacaklar listesinde" in text
     assert "kesişimler" not in format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED)
 
@@ -324,11 +323,27 @@ def test_records_are_shown_next_to_the_average_stock():
               "avoid_hit_rate": 0.62, "avoid_mean_excess": -0.0091, "all_trailed_rate": 0.62, "all_mean_excess": -0.0109}
     daily = {**DAILY, "bottom": [{"ticker": "ZZZ", "rank": 89}]}
     text = format_message(daily, QUALITY, {"windows": {"60": window}}, SIMULATED)
-    assert "endeksin gerisinde kalan %62 · ort. %-0,91 (tüm uygun hisselerde %62 ve %-1,09)" in text
-    assert "isabet %27 · ort. fazla getiri %-1,94 (tüm uygun hisselerde %38 ve %-1,09)" in text
+    assert "• Endeksin gerisinde kalan: %62 (tüm hisselerde %62)\n• Ortalama: %-0,91 (tüm hisselerde %-1,09)" in text
+    assert "• Endeksi geçen: %27 (tüm hisselerde %38)\n• Ortalama: %-1,94 (tüm hisselerde %-1,09)" in text
 
 
 def test_stored_symbol_list_is_reported():
     text = format_message(DAILY, {**QUALITY, "universe_from": "2026-11-13"}, None, SIMULATED)
-    assert "Uyarı: hisse listesi alınamadı, 13 Kasım 2026 listesi kullanıldı." in text
-    assert "hisse listesi alınamadı" not in format_message(DAILY, QUALITY, None, SIMULATED)
+    assert "⚠️ Hisse listesi alınamadı, 13 Kasım 2026 listesi kullanıldı." in text
+    assert "Hisse listesi alınamadı" not in format_message(DAILY, QUALITY, None, SIMULATED)
+
+
+def test_bold_covers_titles_and_stock_names_only():
+    text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED, charts=CHARTS)
+    units = text.encode("utf-16-le")                # Telegram counts offsets in UTF-16 units
+    bold = [units[2 * e["offset"]: 2 * (e["offset"] + e["length"])].decode("utf-16-le") for e in bold_entities(text)]
+    assert {"📊 BIST 100: 10.776", "Günlük: %-0,59", "1. ARCLK", "⚙️ Model ve veri"} <= set(bold)
+    assert all(line in text.split("\n") and not line.startswith("•") for line in bold)
+    assert "Yatırım tavsiyesi değildir." not in bold
+    assert len(bold) <= 100                         # Telegram ignores formatting past 100 entities
+
+
+def test_very_long_signals_shrink_to_a_count_before_the_charts_go():
+    charts = {**CHARTS, "signals": {"daily_ema5_8": [{"ticker": "X" * 3000, "change_5d": 0.05}] * 2}}
+    text = format_message(DAILY, QUALITY, LIVE_EMPTY, SIMULATED, charts=charts)
+    assert "Günlük EMA-5 > EMA-8 (hazırlık)\n• 2 hisse\n" in text and "📊 BIST 100" in text
