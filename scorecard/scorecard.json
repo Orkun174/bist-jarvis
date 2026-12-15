@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "calibration": [
     {
       "bucket": "0.50-0.55",
-      "count": 191,
-      "hit_rate": 0.3403141361256545
+      "count": 193,
+      "hit_rate": 0.34196891191709844
     },
     {
       "bucket": "0.55-0.60",
@@ -18,43 +18,43 @@
     }
   ],
   "kind": "live",
-  "pending": 318,
+  "pending": 317,
   "windows": {
     "20": {
-      "all_mean_excess": -0.011320979845712686,
-      "all_trailed_rate": 0.6294494595394433,
-      "avoid_count": 55,
-      "avoid_hit_rate": 0.5818181818181818,
-      "avoid_mean_excess": -0.004629709464948884,
-      "days": 11,
-      "hit_rate": 0.2727272727272727,
-      "mean_excess": -0.021770392094717667,
-      "mean_rank_ic": -0.03139879848769958,
-      "recommendations": 55
+      "all_mean_excess": -0.010678252669177888,
+      "all_trailed_rate": 0.6290786712444897,
+      "avoid_count": 60,
+      "avoid_hit_rate": 0.6166666666666667,
+      "avoid_mean_excess": -0.006188249948668812,
+      "days": 12,
+      "hit_rate": 0.3,
+      "mean_excess": -0.020603432087989208,
+      "mean_rank_ic": -0.024856790908697222,
+      "recommendations": 60
     },
     "60": {
-      "all_mean_excess": -0.010660644119998772,
-      "all_trailed_rate": 0.6238118173119055,
-      "avoid_count": 60,
-      "avoid_hit_rate": 0.6166666666666667,
-      "avoid_mean_excess": -0.007995156911583451,
-      "days": 12,
-      "hit_rate": 0.3,
-      "mean_excess": -0.01853322812771875,
-      "mean_rank_ic": 0.0011244042464778456,
-      "recommendations": 60
+      "all_mean_excess": -0.01011815255132926,
+      "all_trailed_rate": 0.6239032159802205,
+      "avoid_count": 65,
+      "avoid_hit_rate": 0.6461538461538462,
+      "avoid_mean_excess": -0.009174929092968416,
+      "days": 13,
+      "hit_rate": 0.3230769230769231,
+      "mean_excess": -0.01770504688820009,
+      "mean_rank_ic": 0.004661395647543295,
+      "recommendations": 65
     },
     "all": {
-      "all_mean_excess": -0.010660644119998772,
-      "all_trailed_rate": 0.6238118173119055,
-      "avoid_count": 60,
-      "avoid_hit_rate": 0.6166666666666667,
-      "avoid_mean_excess": -0.007995156911583451,
-      "days": 12,
-      "hit_rate": 0.3,
-      "mean_excess": -0.01853322812771875,
-      "mean_rank_ic": 0.0011244042464778456,
-      "recommendations": 60
+      "all_mean_excess": -0.01011815255132926,
+      "all_trailed_rate": 0.6239032159802205,
+      "avoid_count": 65,
+      "avoid_hit_rate": 0.6461538461538462,
+      "avoid_mean_excess": -0.009174929092968416,
+      "days": 13,
+      "hit_rate": 0.3230769230769231,
+      "mean_excess": -0.01770504688820009,
+      "mean_rank_ic": 0.004661395647543295,
+      "recommendations": 65
     }
   }
 }
