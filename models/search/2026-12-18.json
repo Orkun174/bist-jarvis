@@ -1,0 +1,694 @@
+{
+  "candidates": 21,
+  "challenger_exam": {
+    "days": 60,
+    "hit_rate": 0.48333333333333334,
+    "hit_rate_open": 0.55,
+    "mean_bottom_excess": -0.025420817666829465,
+    "mean_quintile_spread": 0.0207919764594389,
+    "mean_rank_ic": 0.17186697613785873,
+    "mean_top_excess": -0.0011633116043465869,
+    "mean_top_excess_open": -0.0017430353613151373,
+    "mean_top_vs_universe": 0.006431789014681017,
+    "mean_universe_excess": -0.005595100619027604,
+    "quintile_spread_win_rate": 0.8333333333333334
+  },
+  "challenger_recipe_id": "1c0fcbb0ca",
+  "champion_exam": {
+    "days": 60,
+    "hit_rate": 0.4,
+    "hit_rate_open": 0.43333333333333335,
+    "mean_bottom_excess": -0.01894369586619823,
+    "mean_quintile_spread": 0.007115839813930075,
+    "mean_rank_ic": 0.06313513017858532,
+    "mean_top_excess": -0.0031669248504942937,
+    "mean_top_excess_open": -0.00379151740737009,
+    "mean_top_vs_universe": 0.004428175768533312,
+    "mean_universe_excess": -0.005595100619027604,
+    "quintile_spread_win_rate": 0.65
+  },
+  "champion_recipe_id": "001bde800d",
+  "confirmation": {
+    "days": 130,
+    "ok": false,
+    "quintile_spread_diff": -0.0012388756344164228,
+    "rank_ic_diff": 0.019507159742974504,
+    "top_excess_diff": -0.007445533976333747,
+    "window": [
+      "2025-12-12",
+      "2026-06-24"
+    ]
+  },
+  "exam": {
+    "days": 60,
+    "p_pick": 1.0,
+    "p_rank_ic": 1.0,
+    "pick_diff": 0.013676136645508818,
+    "pick_metric": "quintile_spread",
+    "promote": true,
+    "rank_ic_diff": 0.10873184595927339,
+    "top_excess_diff": 0.002003613246147706
+  },
+  "promoted": false,
+  "session": "2026-12-18",
+  "status": "ok",
+  "trials": [
+    {
+      "feature_set": "v1",
+      "features": 24,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "fda322eefe",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.4666666666666667,
+        "hit_rate_open": 0.45,
+        "mean_bottom_excess": -0.0319171317513485,
+        "mean_quintile_spread": 0.022625459126074592,
+        "mean_rank_ic": 0.1508079849998347,
+        "mean_top_excess": -0.001611230203610098,
+        "mean_top_excess_open": -0.003276979715841009,
+        "mean_top_vs_universe": 0.009621401648804928,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7166666666666667
+      },
+      "target": "cs_median",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v1",
+      "features": 24,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "91e3679870",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5,
+        "hit_rate_open": 0.5,
+        "mean_bottom_excess": -0.031790177968038305,
+        "mean_quintile_spread": 0.020566582590132117,
+        "mean_rank_ic": 0.11682506963948876,
+        "mean_top_excess": 0.00018205636849537128,
+        "mean_top_excess_open": -0.002651468039972807,
+        "mean_top_vs_universe": 0.011414688220910397,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7833333333333333
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v2",
+      "features": 33,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "6293327b15",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5666666666666667,
+        "hit_rate_open": 0.5833333333333334,
+        "mean_bottom_excess": -0.03203858693132291,
+        "mean_quintile_spread": 0.01442624660609235,
+        "mean_rank_ic": 0.10717396846129244,
+        "mean_top_excess": 0.0048412959735076675,
+        "mean_top_excess_open": 0.002721884588621202,
+        "mean_top_vs_universe": 0.016073927825922697,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7333333333333333
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v2",
+      "features": 33,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "7795495e95",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5166666666666667,
+        "hit_rate_open": 0.5,
+        "mean_bottom_excess": -0.02900785497917673,
+        "mean_quintile_spread": 0.02493649792459911,
+        "mean_rank_ic": 0.15304129396617236,
+        "mean_top_excess": -0.0012123612860999349,
+        "mean_top_excess_open": -0.0027873120169726834,
+        "mean_top_vs_universe": 0.010020270566315093,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7333333333333333
+      },
+      "target": "cs_median",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v2",
+      "features": 33,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "89e48498b2",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.55,
+        "hit_rate_open": 0.5666666666666667,
+        "mean_bottom_excess": -0.0345622897754835,
+        "mean_quintile_spread": 0.017264103178940133,
+        "mean_rank_ic": 0.11292611070669066,
+        "mean_top_excess": -0.001954486841365366,
+        "mean_top_excess_open": -0.002839806587897824,
+        "mean_top_vs_universe": 0.00927814501104966,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.75
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v3",
+      "features": 33,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "854bef0d22",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5,
+        "hit_rate_open": 0.5,
+        "mean_bottom_excess": -0.023190674042412453,
+        "mean_quintile_spread": 0.01925765466398337,
+        "mean_rank_ic": 0.14132434415979833,
+        "mean_top_excess": -0.00122793747755571,
+        "mean_top_excess_open": -0.002640080037573279,
+        "mean_top_vs_universe": 0.010004694374859319,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.75
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v3",
+      "features": 33,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "1c0fcbb0ca",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5833333333333334,
+        "hit_rate_open": 0.5333333333333333,
+        "mean_bottom_excess": -0.03244889065735212,
+        "mean_quintile_spread": 0.02547856677245779,
+        "mean_rank_ic": 0.17063000906686657,
+        "mean_top_excess": 0.006143266303488074,
+        "mean_top_excess_open": 0.004398260717570721,
+        "mean_top_vs_universe": 0.017375898155903104,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.8
+      },
+      "target": "cs_median",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v3",
+      "features": 33,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "e335209ccd",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.48333333333333334,
+        "hit_rate_open": 0.4666666666666667,
+        "mean_bottom_excess": -0.027304611838532396,
+        "mean_quintile_spread": 0.017477512964595227,
+        "mean_rank_ic": 0.13252873525822018,
+        "mean_top_excess": 0.00020691670198805609,
+        "mean_top_excess_open": -0.0020267102008588466,
+        "mean_top_vs_universe": 0.011439548554403085,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7166666666666667
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v4",
+      "features": 19,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "11fb2a3ef9",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.45,
+        "hit_rate_open": 0.4166666666666667,
+        "mean_bottom_excess": -0.04126836855142643,
+        "mean_quintile_spread": 0.019574198533997757,
+        "mean_rank_ic": 0.12849824631880022,
+        "mean_top_excess": 0.0009962689500367715,
+        "mean_top_excess_open": -0.0025027697332729304,
+        "mean_top_vs_universe": 0.012228900802451799,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.75
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v4",
+      "features": 19,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "57ab0205f6",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5166666666666667,
+        "hit_rate_open": 0.43333333333333335,
+        "mean_bottom_excess": -0.03573852202135776,
+        "mean_quintile_spread": 0.0245480950603745,
+        "mean_rank_ic": 0.16349678010698473,
+        "mean_top_excess": 0.002149664592397635,
+        "mean_top_excess_open": 0.00020296024189940935,
+        "mean_top_vs_universe": 0.013382296444812664,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.8333333333333334
+      },
+      "target": "cs_median",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v4",
+      "features": 19,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "dfeadfdd39",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5166666666666667,
+        "hit_rate_open": 0.48333333333333334,
+        "mean_bottom_excess": -0.026440180794634678,
+        "mean_quintile_spread": 0.01689038053019353,
+        "mean_rank_ic": 0.1309376211031772,
+        "mean_top_excess": -0.004977268034967345,
+        "mean_top_excess_open": -0.006883692229911949,
+        "mean_top_vs_universe": 0.006255363817447682,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.6833333333333333
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "04bbf7f374",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.48333333333333334,
+        "hit_rate_open": 0.45,
+        "mean_bottom_excess": -0.02281149251162539,
+        "mean_quintile_spread": 0.017003986549417826,
+        "mean_rank_ic": 0.11831195574911414,
+        "mean_top_excess": -0.003809299441270749,
+        "mean_top_excess_open": -0.005475363731329308,
+        "mean_top_vs_universe": 0.007423332411144279,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.8333333333333334
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "e61164e41b",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5333333333333333,
+        "hit_rate_open": 0.5166666666666667,
+        "mean_bottom_excess": -0.029055123024420326,
+        "mean_quintile_spread": 0.02277845535906924,
+        "mean_rank_ic": 0.1630904753951606,
+        "mean_top_excess": -0.00031775489297078164,
+        "mean_top_excess_open": -0.0019512365945738518,
+        "mean_top_vs_universe": 0.010914876959444247,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.75
+      },
+      "target": "cs_median",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "recipe_id": "fc346843ed",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5,
+        "hit_rate_open": 0.4666666666666667,
+        "mean_bottom_excess": -0.03652745798785934,
+        "mean_quintile_spread": 0.019299503206625147,
+        "mean_rank_ic": 0.13434020122396617,
+        "mean_top_excess": 0.0010121866651411609,
+        "mean_top_excess_open": -0.000524757469804824,
+        "mean_top_vs_universe": 0.012244818517556188,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7833333333333333
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bylevel": 0.92944040628855,
+        "colsample_bytree": 0.7931468596599485,
+        "learning_rate": 0.06405591124025854,
+        "max_depth": 3,
+        "min_child_weight": 1.3890494753035,
+        "n_estimators": 550,
+        "reg_alpha": 0.2103998830168755,
+        "reg_lambda": 1.9465573211044955,
+        "subsample": 0.7092167138417582
+      },
+      "recipe_id": "155d00e214",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.55,
+        "hit_rate_open": 0.5166666666666667,
+        "mean_bottom_excess": -0.029620407699337034,
+        "mean_quintile_spread": 0.02003810039854691,
+        "mean_rank_ic": 0.12213154609014354,
+        "mean_top_excess": 0.0020896708327534023,
+        "mean_top_excess_open": -0.000353893865988559,
+        "mean_top_vs_universe": 0.01332230268516843,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.8833333333333333
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v2",
+      "features": 33,
+      "params": {
+        "colsample_bylevel": 0.6196384678219736,
+        "colsample_bytree": 0.8081914968984171,
+        "learning_rate": 0.011268803545093334,
+        "max_depth": 6,
+        "min_child_weight": 4.37730093259969,
+        "n_estimators": 300,
+        "reg_alpha": 0.8140737309787882,
+        "reg_lambda": 0.1062019769443856,
+        "subsample": 0.6816408115025911
+      },
+      "recipe_id": "662608d97a",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5833333333333334,
+        "hit_rate_open": 0.5333333333333333,
+        "mean_bottom_excess": -0.028767906531652763,
+        "mean_quintile_spread": 0.013570214829659224,
+        "mean_rank_ic": 0.1043837409085309,
+        "mean_top_excess": 0.002557242526766712,
+        "mean_top_excess_open": 0.0005899692248394499,
+        "mean_top_vs_universe": 0.01378987437918174,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7166666666666667
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v4",
+      "features": 19,
+      "params": {
+        "colsample_bylevel": 0.8315353925617499,
+        "colsample_bytree": 0.6051482407349508,
+        "learning_rate": 0.03265387015157935,
+        "max_depth": 5,
+        "min_child_weight": 1.3609860274505374,
+        "n_estimators": 300,
+        "reg_alpha": 0.7827447445824194,
+        "reg_lambda": 1.466097633962904,
+        "subsample": 0.7874519891787153
+      },
+      "recipe_id": "4d8c7826f5",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5666666666666667,
+        "hit_rate_open": 0.48333333333333334,
+        "mean_bottom_excess": -0.03627805656099847,
+        "mean_quintile_spread": 0.01851095291292111,
+        "mean_rank_ic": 0.11962218633114531,
+        "mean_top_excess": 0.004058698427882551,
+        "mean_top_excess_open": 0.0011954953392727624,
+        "mean_top_vs_universe": 0.015291330280297577,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bylevel": 0.6659390539117711,
+        "colsample_bytree": 0.7515955399365266,
+        "learning_rate": 0.013133089317166672,
+        "max_depth": 7,
+        "min_child_weight": 3.3456348405382914,
+        "n_estimators": 150,
+        "reg_alpha": 0.2736755431439779,
+        "reg_lambda": 1.9766730688866982,
+        "subsample": 0.9741607084483914
+      },
+      "recipe_id": "182ef0eae9",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5,
+        "hit_rate_open": 0.48333333333333334,
+        "mean_bottom_excess": -0.03626286229916187,
+        "mean_quintile_spread": 0.017133523121217298,
+        "mean_rank_ic": 0.13093366956034422,
+        "mean_top_excess": -0.0015550666948613223,
+        "mean_top_excess_open": -0.003188264339150247,
+        "mean_top_vs_universe": 0.009677565157553704,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bylevel": 0.6120133738802178,
+        "colsample_bytree": 0.8006737475093721,
+        "learning_rate": 0.04078532944125307,
+        "max_depth": 6,
+        "min_child_weight": 2.464123832517159,
+        "n_estimators": 650,
+        "reg_alpha": 0.6589952525224574,
+        "reg_lambda": 0.39373449544976546,
+        "subsample": 0.8419686364427602
+      },
+      "recipe_id": "0ec1c6dc5e",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5,
+        "hit_rate_open": 0.48333333333333334,
+        "mean_bottom_excess": -0.03643144572794697,
+        "mean_quintile_spread": 0.02032560587761318,
+        "mean_rank_ic": 0.11884274600121632,
+        "mean_top_excess": -0.0031947476253766094,
+        "mean_top_excess_open": -0.004828694348543357,
+        "mean_top_vs_universe": 0.00803788422703842,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.8166666666666667
+      },
+      "target": "sign",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v5",
+      "features": 36,
+      "params": {
+        "colsample_bylevel": 0.6807554555627903,
+        "colsample_bytree": 0.7915051899306025,
+        "learning_rate": 0.02542722283439985,
+        "max_depth": 3,
+        "min_child_weight": 1.062308216876477,
+        "n_estimators": 450,
+        "reg_alpha": 0.872941339179004,
+        "reg_lambda": 0.7279813063553733,
+        "subsample": 0.647770678314908
+      },
+      "recipe_id": "a0cea434e5",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.4666666666666667,
+        "hit_rate_open": 0.4666666666666667,
+        "mean_bottom_excess": -0.03143800305301645,
+        "mean_quintile_spread": 0.01740215028123389,
+        "mean_rank_ic": 0.13147367140542016,
+        "mean_top_excess": -0.0026819949181133423,
+        "mean_top_excess_open": -0.0034221543813081237,
+        "mean_top_vs_universe": 0.008550636934301687,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7833333333333333
+      },
+      "target": "risk_adjusted",
+      "train_years": 3
+    },
+    {
+      "feature_set": "v3",
+      "features": 33,
+      "params": {
+        "colsample_bylevel": 0.770453009332109,
+        "colsample_bytree": 0.6169449329700196,
+        "learning_rate": 0.02962579133873129,
+        "max_depth": 5,
+        "min_child_weight": 2.5367684741820526,
+        "n_estimators": 450,
+        "reg_alpha": 0.07178063437550775,
+        "reg_lambda": 0.09705915056874814,
+        "subsample": 0.9819893228210508
+      },
+      "recipe_id": "be24571fe0",
+      "selection": {
+        "days": 60,
+        "hit_rate": 0.5166666666666667,
+        "hit_rate_open": 0.45,
+        "mean_bottom_excess": -0.03534140644264757,
+        "mean_quintile_spread": 0.023660728089030626,
+        "mean_rank_ic": 0.1556678197903517,
+        "mean_top_excess": 0.001715294996501197,
+        "mean_top_excess_open": -0.0006615427337748263,
+        "mean_top_vs_universe": 0.012947926848916226,
+        "mean_universe_excess": -0.009232631852415026,
+        "quintile_spread_win_rate": 0.7833333333333333
+      },
+      "target": "cs_median",
+      "train_years": 3
+    }
+  ]
+}
