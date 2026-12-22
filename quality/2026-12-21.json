@@ -1,0 +1,94 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 81,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "ADEL",
+    "BANVT",
+    "GZNMI",
+    "IHAAS",
+    "ISKUR",
+    "ISVEA",
+    "KAPLM",
+    "LILAK",
+    "OZYSR"
+  ],
+  "quarantine_ratio": 0.025437,
+  "quarantined": {
+    "ADEL": [
+      "stale",
+      "fetch_failed"
+    ],
+    "BANVT": [
+      "stale",
+      "fetch_failed"
+    ],
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "GZNMI": [
+      "stale",
+      "fetch_failed"
+    ],
+    "HLGYO": [
+      "suspect_jump"
+    ],
+    "IHAAS": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ISVEA": [
+      "stale",
+      "fetch_failed"
+    ],
+    "KAPLM": [
+      "stale",
+      "fetch_failed"
+    ],
+    "LILAK": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ONCSM": [
+      "suspect_jump"
+    ],
+    "OZYSR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "PKART": [
+      "suspect_jump"
+    ],
+    "PSDTC": [
+      "suspect_jump"
+    ],
+    "TRHOL": [
+      "stale"
+    ]
+  },
+  "reasons": {
+    "eligible": 81,
+    "erratic": 38,
+    "excluded:vbts": 59,
+    "excluded:watchlist_market": 43,
+    "limit_moves": 3,
+    "low_liquidity": 357,
+    "quarantined": 16,
+    "short_history": 32
+  },
+  "session": "2026-12-21",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true,
+  "universe_from": null
+}
