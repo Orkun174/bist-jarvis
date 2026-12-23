@@ -1,0 +1,104 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 82,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "ALKLC",
+    "BIENY",
+    "BINHO",
+    "ECOGR",
+    "EMKEL",
+    "HURGZ",
+    "ISKUR",
+    "KARTN",
+    "KRDMB",
+    "MEGAP",
+    "POLHO"
+  ],
+  "quarantine_ratio": 0.028617,
+  "quarantined": {
+    "ALKLC": [
+      "stale",
+      "fetch_failed"
+    ],
+    "BIENY": [
+      "stale",
+      "fetch_failed"
+    ],
+    "BINHO": [
+      "stale",
+      "fetch_failed"
+    ],
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "ECOGR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "EMKEL": [
+      "stale",
+      "fetch_failed"
+    ],
+    "HLGYO": [
+      "suspect_jump"
+    ],
+    "HURGZ": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "KARTN": [
+      "stale",
+      "fetch_failed"
+    ],
+    "KRDMB": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MEGAP": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ONCSM": [
+      "suspect_jump"
+    ],
+    "PKART": [
+      "suspect_jump"
+    ],
+    "POLHO": [
+      "stale",
+      "fetch_failed"
+    ],
+    "PSDTC": [
+      "suspect_jump"
+    ],
+    "TRHOL": [
+      "stale"
+    ]
+  },
+  "reasons": {
+    "eligible": 82,
+    "erratic": 33,
+    "excluded:vbts": 59,
+    "excluded:watchlist_market": 42,
+    "limit_moves": 2,
+    "low_liquidity": 361,
+    "quarantined": 18,
+    "short_history": 32
+  },
+  "session": "2026-12-22",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true,
+  "universe_from": null
+}

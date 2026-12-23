@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-22T02:00:40+00:00",
+  "created_at": "2026-12-23T00:07:12+00:00",
   "feature_version": "jarvis-features-v1",
-  "model_id": "2026-12-21-001bde800d",
+  "model_id": "2026-12-22-001bde800d",
   "recipe": {
     "features": [
       "EMA20_Distance",
@@ -42,6 +42,6 @@
     "train_years": 3
   },
   "recipe_id": "001bde800d",
-  "train_rows": 126694,
-  "trained_through": "2026-12-10"
+  "train_rows": 126673,
+  "trained_through": "2026-12-11"
 }

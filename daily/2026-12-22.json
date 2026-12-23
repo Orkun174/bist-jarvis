@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.3937,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.4059,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "DOFRB"
+    },
+    {
+      "prob": 0.4366,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "AKSEN"
+    },
+    {
+      "prob": 0.4396,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "SASA"
+    },
+    {
+      "prob": 0.4397,
+      "rank": 78,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TURSG"
+    }
+  ],
+  "eligible": 82,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.028617
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.9294304589632242
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.08943275011144983,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126673
+      }
+    },
+    "model_id": "2026-12-22-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.592,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.5859,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "ENJSA"
+    },
+    {
+      "prob": 0.5778,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "ENKAI"
+    },
+    {
+      "prob": 0.5777,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "SAHOL"
+    },
+    {
+      "prob": 0.5754,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "AKBNK"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.009313796064890916,
+    "all_trailed_rate": 0.6198452920680789,
+    "avoid_count": 90,
+    "avoid_hit_rate": 0.6888888888888889,
+    "avoid_mean_excess": -0.012631611845589003,
+    "days": 18,
+    "hit_rate": 0.37777777777777777,
+    "mean_excess": -0.012720217551532603,
+    "mean_rank_ic": 0.016367358478905383,
+    "recommendations": 90
+  },
+  "session": "2026-12-22",
+  "top": [
+    {
+      "prob": 0.592,
+      "rank": 1,
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.5859,
+      "rank": 2,
+      "ticker": "ENJSA"
+    },
+    {
+      "prob": 0.5778,
+      "rank": 3,
+      "ticker": "ENKAI"
+    },
+    {
+      "prob": 0.5777,
+      "rank": 4,
+      "ticker": "SAHOL"
+    },
+    {
+      "prob": 0.5754,
+      "rank": 5,
+      "ticker": "AKBNK"
+    },
+    {
+      "prob": 0.5745,
+      "rank": 6,
+      "ticker": "TRGYO"
+    },
+    {
+      "prob": 0.5723,
+      "rank": 7,
+      "ticker": "EREGL"
+    },
+    {
+      "prob": 0.5708,
+      "rank": 8,
+      "ticker": "BIMAS"
+    },
+    {
+      "prob": 0.5702,
+      "rank": 9,
+      "ticker": "YKBNK"
+    },
+    {
+      "prob": 0.5689,
+      "rank": 10,
+      "ticker": "AKSA"
+    }
+  ]
+}
