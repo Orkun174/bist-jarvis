@@ -1,0 +1,107 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 81,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "ADEL",
+    "BALSU",
+    "ETYAT",
+    "ISKUR",
+    "IZFAS",
+    "MAKTK",
+    "OBASE",
+    "OTTO",
+    "RAYSG",
+    "SURGY",
+    "TURGG"
+  ],
+  "quarantine_ratio": 0.030207,
+  "quarantined": {
+    "ADEL": [
+      "stale",
+      "fetch_failed"
+    ],
+    "BALSU": [
+      "stale",
+      "fetch_failed"
+    ],
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "ETYAT": [
+      "stale",
+      "fetch_failed"
+    ],
+    "HLGYO": [
+      "suspect_jump"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "IZFAS": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MAKTK": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MEGAP": [
+      "stale"
+    ],
+    "OBASE": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ONCSM": [
+      "suspect_jump"
+    ],
+    "OTTO": [
+      "stale",
+      "fetch_failed"
+    ],
+    "PKART": [
+      "suspect_jump"
+    ],
+    "PSDTC": [
+      "suspect_jump"
+    ],
+    "RAYSG": [
+      "stale",
+      "fetch_failed"
+    ],
+    "SURGY": [
+      "stale",
+      "fetch_failed"
+    ],
+    "TRHOL": [
+      "stale"
+    ],
+    "TURGG": [
+      "stale",
+      "fetch_failed"
+    ]
+  },
+  "reasons": {
+    "eligible": 81,
+    "erratic": 32,
+    "excluded:vbts": 60,
+    "excluded:watchlist_market": 42,
+    "limit_moves": 5,
+    "low_liquidity": 358,
+    "quarantined": 19,
+    "short_history": 32
+  },
+  "session": "2026-12-23",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true,
+  "universe_from": null
+}

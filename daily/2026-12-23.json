@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.4356,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ATATP"
+    },
+    {
+      "prob": 0.4501,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.4715,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "TRENJ"
+    },
+    {
+      "prob": 0.4767,
+      "rank": 78,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "DOFRB"
+    },
+    {
+      "prob": 0.4797,
+      "rank": 77,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "HUNER"
+    }
+  ],
+  "eligible": 81,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.030207
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.8799457994579946
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.08568647454760005,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126653
+      }
+    },
+    "model_id": "2026-12-23-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.6584,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.6446,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "Volume_Surge"
+        }
+      ],
+      "ticker": "ISMEN"
+    },
+    {
+      "prob": 0.6422,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TAVHL"
+    },
+    {
+      "prob": 0.6421,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "EREGL"
+    },
+    {
+      "prob": 0.6361,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "Relative_Return_1D"
+        }
+      ],
+      "ticker": "SISE"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.010304035452031667,
+    "all_trailed_rate": 0.6261828946044821,
+    "avoid_count": 95,
+    "avoid_hit_rate": 0.6947368421052632,
+    "avoid_mean_excess": -0.014029283554142857,
+    "days": 19,
+    "hit_rate": 0.35789473684210527,
+    "mean_excess": -0.01468226687682311,
+    "mean_rank_ic": 0.00886436067086771,
+    "recommendations": 95
+  },
+  "session": "2026-12-23",
+  "top": [
+    {
+      "prob": 0.6584,
+      "rank": 1,
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.6446,
+      "rank": 2,
+      "ticker": "ISMEN"
+    },
+    {
+      "prob": 0.6422,
+      "rank": 3,
+      "ticker": "TAVHL"
+    },
+    {
+      "prob": 0.6421,
+      "rank": 4,
+      "ticker": "EREGL"
+    },
+    {
+      "prob": 0.6361,
+      "rank": 5,
+      "ticker": "SISE"
+    },
+    {
+      "prob": 0.6342,
+      "rank": 6,
+      "ticker": "AKSA"
+    },
+    {
+      "prob": 0.6308,
+      "rank": 7,
+      "ticker": "YKBNK"
+    },
+    {
+      "prob": 0.629,
+      "rank": 8,
+      "ticker": "AKBNK"
+    },
+    {
+      "prob": 0.6268,
+      "rank": 9,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.6256,
+      "rank": 10,
+      "ticker": "KCHOL"
+    }
+  ]
+}
