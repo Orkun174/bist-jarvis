@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "calibration": [
     {
       "bucket": "0.50-0.55",
-      "count": 193,
-      "hit_rate": 0.34196891191709844
+      "count": 205,
+      "hit_rate": 0.33170731707317075
     },
     {
       "bucket": "0.55-0.60",
@@ -21,40 +21,40 @@
   "pending": 322,
   "windows": {
     "20": {
-      "all_mean_excess": -0.011329317924318471,
-      "all_trailed_rate": 0.645523276131223,
+      "all_mean_excess": -0.011444411972046964,
+      "all_trailed_rate": 0.6515155506634135,
       "avoid_count": 70,
-      "avoid_hit_rate": 0.6857142857142857,
-      "avoid_mean_excess": -0.014756834592226114,
+      "avoid_hit_rate": 0.6571428571428571,
+      "avoid_mean_excess": -0.011275391300100033,
       "days": 14,
       "hit_rate": 0.37142857142857144,
-      "mean_excess": -0.014017529617786977,
-      "mean_rank_ic": 0.015553288618273344,
+      "mean_excess": -0.014378803736266222,
+      "mean_rank_ic": 0.0028041221529114574,
       "recommendations": 70
     },
     "60": {
-      "all_mean_excess": -0.010304035452031667,
-      "all_trailed_rate": 0.6261828946044821,
-      "avoid_count": 95,
-      "avoid_hit_rate": 0.6947368421052632,
-      "avoid_mean_excess": -0.014029283554142857,
-      "days": 19,
-      "hit_rate": 0.35789473684210527,
-      "mean_excess": -0.01468226687682311,
-      "mean_rank_ic": 0.00886436067086771,
-      "recommendations": 95
+      "all_mean_excess": -0.010726716927232849,
+      "all_trailed_rate": 0.6337742243997325,
+      "avoid_count": 100,
+      "avoid_hit_rate": 0.68,
+      "avoid_mean_excess": -0.012487553446696005,
+      "days": 20,
+      "hit_rate": 0.34,
+      "mean_excess": -0.01539337548188121,
+      "mean_rank_ic": 0.0019571521424484708,
+      "recommendations": 100
     },
     "all": {
-      "all_mean_excess": -0.010304035452031667,
-      "all_trailed_rate": 0.6261828946044821,
-      "avoid_count": 95,
-      "avoid_hit_rate": 0.6947368421052632,
-      "avoid_mean_excess": -0.014029283554142857,
-      "days": 19,
-      "hit_rate": 0.35789473684210527,
-      "mean_excess": -0.01468226687682311,
-      "mean_rank_ic": 0.00886436067086771,
-      "recommendations": 95
+      "all_mean_excess": -0.010726716927232849,
+      "all_trailed_rate": 0.6337742243997325,
+      "avoid_count": 100,
+      "avoid_hit_rate": 0.68,
+      "avoid_mean_excess": -0.012487553446696005,
+      "days": 20,
+      "hit_rate": 0.34,
+      "mean_excess": -0.01539337548188121,
+      "mean_rank_ic": 0.0019571521424484708,
+      "recommendations": 100
     }
   }
 }

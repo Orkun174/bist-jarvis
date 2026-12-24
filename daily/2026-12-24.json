@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.3426,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.4248,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "KRDMA"
+    },
+    {
+      "prob": 0.425,
+      "rank": 78,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "AKSA"
+    },
+    {
+      "prob": 0.4459,
+      "rank": 77,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "ODAS"
+    },
+    {
+      "prob": 0.454,
+      "rank": 76,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "Volume_Surge"
+        }
+      ],
+      "ticker": "KRDMD"
+    }
+  ],
+  "eligible": 80,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.025437
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.9364978902953588
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.08462999066923722,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126733
+      }
+    },
+    "model_id": "2026-12-24-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.5628,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TAVHL"
+    },
+    {
+      "prob": 0.5618,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ASELS"
+    },
+    {
+      "prob": 0.5597,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "EREGL"
+    },
+    {
+      "prob": 0.5581,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.5552,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "GARAN"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.010726716927232849,
+    "all_trailed_rate": 0.6337742243997325,
+    "avoid_count": 100,
+    "avoid_hit_rate": 0.68,
+    "avoid_mean_excess": -0.012487553446696005,
+    "days": 20,
+    "hit_rate": 0.34,
+    "mean_excess": -0.01539337548188121,
+    "mean_rank_ic": 0.0019571521424484708,
+    "recommendations": 100
+  },
+  "session": "2026-12-24",
+  "top": [
+    {
+      "prob": 0.5628,
+      "rank": 1,
+      "ticker": "TAVHL"
+    },
+    {
+      "prob": 0.5618,
+      "rank": 2,
+      "ticker": "ASELS"
+    },
+    {
+      "prob": 0.5597,
+      "rank": 3,
+      "ticker": "EREGL"
+    },
+    {
+      "prob": 0.5581,
+      "rank": 4,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.5552,
+      "rank": 5,
+      "ticker": "GARAN"
+    },
+    {
+      "prob": 0.5465,
+      "rank": 6,
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.5421,
+      "rank": 7,
+      "ticker": "ALARK"
+    },
+    {
+      "prob": 0.5375,
+      "rank": 8,
+      "ticker": "ISMEN"
+    },
+    {
+      "prob": 0.5373,
+      "rank": 9,
+      "ticker": "ENJSA"
+    },
+    {
+      "prob": 0.5364,
+      "rank": 10,
+      "ticker": "YKBNK"
+    }
+  ]
+}

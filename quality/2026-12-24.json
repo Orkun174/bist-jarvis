@@ -1,0 +1,88 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 80,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "ISKUR",
+    "IZINV",
+    "KARTN",
+    "KRDMB",
+    "ODINE",
+    "ZRGYO"
+  ],
+  "quarantine_ratio": 0.025437,
+  "quarantined": {
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "HLGYO": [
+      "suspect_jump"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "IZINV": [
+      "stale",
+      "fetch_failed"
+    ],
+    "KARTN": [
+      "stale",
+      "fetch_failed"
+    ],
+    "KRDMB": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MAKTK": [
+      "stale"
+    ],
+    "MEGAP": [
+      "stale"
+    ],
+    "OBASE": [
+      "stale"
+    ],
+    "ODINE": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ONCSM": [
+      "suspect_jump"
+    ],
+    "PKART": [
+      "suspect_jump"
+    ],
+    "PSDTC": [
+      "suspect_jump"
+    ],
+    "TRHOL": [
+      "stale"
+    ],
+    "ZRGYO": [
+      "stale",
+      "fetch_failed"
+    ]
+  },
+  "reasons": {
+    "eligible": 80,
+    "erratic": 34,
+    "excluded:vbts": 56,
+    "excluded:watchlist_market": 42,
+    "limit_moves": 3,
+    "low_liquidity": 366,
+    "quarantined": 16,
+    "short_history": 32
+  },
+  "session": "2026-12-24",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true,
+  "universe_from": null
+}
