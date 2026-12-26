@@ -1,74 +1,74 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-25",
   "calibration": [
     {
       "bucket": "0.50-0.55",
-      "count": 5685,
-      "hit_rate": 0.47493403693931396
+      "count": 5430,
+      "hit_rate": 0.47734806629834253
     },
     {
       "bucket": "0.55-0.60",
-      "count": 1295,
-      "hit_rate": 0.4640926640926641
+      "count": 1221,
+      "hit_rate": 0.41932841932841936
     },
     {
       "bucket": "0.60+",
-      "count": 314,
-      "hit_rate": 0.3535031847133758
+      "count": 288,
+      "hit_rate": 0.4201388888888889
     }
   ],
   "kind": "simulated",
   "note": "Geçmişe dönük ileriye yürütme; gerçek işlem sonucu değildir.",
-  "pending": 394,
+  "pending": 407,
   "recipe_id": "001bde800d",
   "top5_net_of_cost": {
     "days": 245,
-    "hit_rate": 0.47346938775510206,
-    "hit_rate_open": 0.46122448979591835,
-    "mean_bottom_excess": -0.017830974384318604,
-    "mean_quintile_spread": 0.009601694278469889,
-    "mean_rank_ic": 0.06873854577591476,
-    "mean_top_excess": 0.0022670082497607334,
-    "mean_top_excess_open": 0.0010907363061314322,
-    "mean_top_vs_universe": 0.009257245471470532,
-    "mean_universe_excess": -0.0049902372217098,
-    "quintile_spread_win_rate": 0.6857142857142857
+    "hit_rate": 0.4448979591836735,
+    "hit_rate_open": 0.44081632653061226,
+    "mean_bottom_excess": -0.017959993598579985,
+    "mean_quintile_spread": 0.009166536911857412,
+    "mean_rank_ic": 0.0674561486762634,
+    "mean_top_excess": -2.3953955313758624e-05,
+    "mean_top_excess_open": -0.0005975061200506896,
+    "mean_top_vs_universe": 0.007076727145073861,
+    "mean_universe_excess": -0.00510068110038762,
+    "quintile_spread_win_rate": 0.6979591836734694
   },
   "windows": {
     "20": {
-      "all_mean_excess": -0.009703079471376169,
-      "all_trailed_rate": 0.6237280277162722,
+      "all_mean_excess": -0.010984638377779264,
+      "all_trailed_rate": 0.6545044205993684,
       "avoid_count": 75,
-      "avoid_hit_rate": 0.72,
-      "avoid_mean_excess": -0.013942125264964862,
+      "avoid_hit_rate": 0.6266666666666667,
+      "avoid_mean_excess": -0.0034753860947345093,
       "days": 15,
-      "hit_rate": 0.32,
-      "mean_excess": -0.01748166989011473,
-      "mean_rank_ic": -0.015426127548874648,
+      "hit_rate": 0.4,
+      "mean_excess": -0.00954702766321534,
+      "mean_rank_ic": 0.005558664516831489,
       "recommendations": 75
     },
     "60": {
-      "all_mean_excess": -0.006732315823112701,
-      "all_trailed_rate": 0.5743196327548822,
+      "all_mean_excess": -0.008815662394327019,
+      "all_trailed_rate": 0.5974795638185426,
       "avoid_count": 275,
-      "avoid_hit_rate": 0.6690909090909091,
-      "avoid_mean_excess": -0.018052804627218286,
+      "avoid_hit_rate": 0.6472727272727272,
+      "avoid_mean_excess": -0.016135124037386143,
       "days": 55,
       "hit_rate": 0.44,
-      "mean_excess": -0.003448010800252401,
-      "mean_rank_ic": 0.07036168175598592,
+      "mean_excess": -0.003239512443655081,
+      "mean_rank_ic": 0.08339470444687748,
       "recommendations": 275
     },
     "all": {
-      "all_mean_excess": -0.0049902372217098,
-      "all_trailed_rate": 0.5704085635849292,
+      "all_mean_excess": -0.005100681100387619,
+      "all_trailed_rate": 0.5717151760214905,
       "avoid_count": 1225,
-      "avoid_hit_rate": 0.6538775510204081,
-      "avoid_mean_excess": -0.017830974384318604,
+      "avoid_hit_rate": 0.6595918367346939,
+      "avoid_mean_excess": -0.017959993598579985,
       "days": 245,
-      "hit_rate": 0.47836734693877553,
-      "mean_excess": 0.004267008249760734,
-      "mean_rank_ic": 0.06873854577591476,
+      "hit_rate": 0.4620408163265306,
+      "mean_excess": 0.0019760460446862417,
+      "mean_rank_ic": 0.0674561486762634,
       "recommendations": 1225
     }
   }
