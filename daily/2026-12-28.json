@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.3802,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ECILC"
+    },
+    {
+      "prob": 0.41,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "KRDMA"
+    },
+    {
+      "prob": 0.43,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "MEGMT"
+    },
+    {
+      "prob": 0.4324,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.4489,
+      "rank": 78,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TKFEN"
+    }
+  ],
+  "eligible": 82,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.017488
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.9189603944232214
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.08293748753779792,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126669
+      }
+    },
+    "model_id": "2026-12-28-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.5588,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.5561,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ASELS"
+    },
+    {
+      "prob": 0.5552,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "EMA50_Distance"
+        }
+      ],
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.5547,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.5538,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "BRSAN"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.010226969928769682,
+    "all_trailed_rate": 0.6350809447404976,
+    "avoid_count": 110,
+    "avoid_hit_rate": 0.6636363636363637,
+    "avoid_mean_excess": -0.00935437992532496,
+    "days": 22,
+    "hit_rate": 0.32727272727272727,
+    "mean_excess": -0.015236609737731544,
+    "mean_rank_ic": -0.0034383451496985368,
+    "recommendations": 110
+  },
+  "session": "2026-12-28",
+  "top": [
+    {
+      "prob": 0.5588,
+      "rank": 1,
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.5561,
+      "rank": 2,
+      "ticker": "ASELS"
+    },
+    {
+      "prob": 0.5552,
+      "rank": 3,
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.5547,
+      "rank": 4,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.5538,
+      "rank": 5,
+      "ticker": "BRSAN"
+    },
+    {
+      "prob": 0.5531,
+      "rank": 6,
+      "ticker": "ENKAI"
+    },
+    {
+      "prob": 0.5531,
+      "rank": 7,
+      "ticker": "ISMEN"
+    },
+    {
+      "prob": 0.5512,
+      "rank": 8,
+      "ticker": "ALARK"
+    },
+    {
+      "prob": 0.5491,
+      "rank": 9,
+      "ticker": "BIMAS"
+    },
+    {
+      "prob": 0.5485,
+      "rank": 10,
+      "ticker": "PGSUS"
+    }
+  ]
+}

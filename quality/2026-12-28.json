@@ -1,0 +1,69 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 82,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "DOGUB",
+    "ISKUR",
+    "NETAS",
+    "TKNKA"
+  ],
+  "quarantine_ratio": 0.017488,
+  "quarantined": {
+    "DOGUB": [
+      "stale",
+      "fetch_failed"
+    ],
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "HLGYO": [
+      "suspect_jump"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MEGAP": [
+      "stale"
+    ],
+    "NETAS": [
+      "stale",
+      "fetch_failed"
+    ],
+    "ONCSM": [
+      "suspect_jump"
+    ],
+    "PSDTC": [
+      "suspect_jump"
+    ],
+    "TKNKA": [
+      "stale",
+      "fetch_failed"
+    ],
+    "TRHOL": [
+      "stale"
+    ]
+  },
+  "reasons": {
+    "eligible": 82,
+    "erratic": 31,
+    "excluded:vbts": 51,
+    "excluded:watchlist_market": 42,
+    "limit_moves": 7,
+    "low_liquidity": 372,
+    "quarantined": 11,
+    "short_history": 33
+  },
+  "session": "2026-12-28",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true,
+  "universe_from": null
+}
