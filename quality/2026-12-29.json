@@ -1,0 +1,87 @@
+{
+  "cross_check_unavailable": [],
+  "eligible": 83,
+  "exclusion_sources": {
+    "kap_markets": "ok",
+    "measures": "ok"
+  },
+  "fetch_failed": [
+    "CITAS",
+    "ETYAT",
+    "ISKUR",
+    "LINK",
+    "MAALT",
+    "ONCSM",
+    "RYGYO",
+    "UFUK"
+  ],
+  "quarantine_ratio": 0.022258,
+  "quarantined": {
+    "CITAS": [
+      "stale",
+      "fetch_failed"
+    ],
+    "DUNYH": [
+      "suspect_jump"
+    ],
+    "ETYAT": [
+      "stale",
+      "fetch_failed"
+    ],
+    "HLGYO": [
+      "suspect_jump"
+    ],
+    "ISATR": [
+      "stale"
+    ],
+    "ISKUR": [
+      "stale",
+      "fetch_failed"
+    ],
+    "LINK": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MAALT": [
+      "stale",
+      "fetch_failed"
+    ],
+    "MEGAP": [
+      "stale"
+    ],
+    "ONCSM": [
+      "stale",
+      "suspect_jump",
+      "fetch_failed"
+    ],
+    "PSDTC": [
+      "suspect_jump"
+    ],
+    "RYGYO": [
+      "stale",
+      "fetch_failed"
+    ],
+    "TRHOL": [
+      "stale"
+    ],
+    "UFUK": [
+      "stale",
+      "fetch_failed"
+    ]
+  },
+  "reasons": {
+    "eligible": 83,
+    "erratic": 28,
+    "excluded:vbts": 53,
+    "excluded:watchlist_market": 42,
+    "limit_moves": 6,
+    "low_liquidity": 370,
+    "quarantined": 14,
+    "short_history": 33
+  },
+  "session": "2026-12-29",
+  "source_lag": false,
+  "tickers": 629,
+  "training_allowed": true,
+  "universe_from": null
+}

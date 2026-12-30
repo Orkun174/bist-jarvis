@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.3456,
+      "rank": 83,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.3515,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ECILC"
+    },
+    {
+      "prob": 0.3642,
+      "rank": 81,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TCKRC"
+    },
+    {
+      "prob": 0.3646,
+      "rank": 80,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "FONET"
+    },
+    {
+      "prob": 0.3685,
+      "rank": 79,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "TSPOR"
+    }
+  ],
+  "eligible": 83,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.022258
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.9869284818598679
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.07797588124870064,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126653
+      }
+    },
+    "model_id": "2026-12-29-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.4772,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "PGSUS"
+    },
+    {
+      "prob": 0.4764,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "MACD_Normalized"
+        }
+      ],
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.4734,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.4717,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "Volume_Surge"
+        }
+      ],
+      "ticker": "THYAO"
+    },
+    {
+      "prob": 0.4714,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TCELL"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.010049639110115334,
+    "all_trailed_rate": 0.6361007552024696,
+    "avoid_count": 115,
+    "avoid_hit_rate": 0.6782608695652174,
+    "avoid_mean_excess": -0.010147474751912232,
+    "days": 23,
+    "hit_rate": 0.3217391304347826,
+    "mean_excess": -0.015040581566884077,
+    "mean_rank_ic": 0.0007470868531801637,
+    "recommendations": 115
+  },
+  "session": "2026-12-29",
+  "top": [
+    {
+      "prob": 0.4772,
+      "rank": 1,
+      "ticker": "PGSUS"
+    },
+    {
+      "prob": 0.4764,
+      "rank": 2,
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.4734,
+      "rank": 3,
+      "ticker": "TUPRS"
+    },
+    {
+      "prob": 0.4717,
+      "rank": 4,
+      "ticker": "THYAO"
+    },
+    {
+      "prob": 0.4714,
+      "rank": 5,
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.4701,
+      "rank": 6,
+      "ticker": "GLYHO"
+    },
+    {
+      "prob": 0.4689,
+      "rank": 7,
+      "ticker": "AHGAZ"
+    },
+    {
+      "prob": 0.4681,
+      "rank": 8,
+      "ticker": "MPARK"
+    },
+    {
+      "prob": 0.4659,
+      "rank": 9,
+      "ticker": "SOKM"
+    },
+    {
+      "prob": 0.4658,
+      "rank": 10,
+      "ticker": "MGROS"
+    }
+  ]
+}
