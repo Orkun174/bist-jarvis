@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.3727,
+      "rank": 86,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "BRSAN"
+    },
+    {
+      "prob": 0.4002,
+      "rank": 85,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "GESAN"
+    },
+    {
+      "prob": 0.4043,
+      "rank": 84,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ECILC"
+    },
+    {
+      "prob": 0.4133,
+      "rank": 83,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.4167,
+      "rank": 82,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ODAS"
+    }
+  ],
+  "eligible": 86,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.022258
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.9097127222982216
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.07861997266699561,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126639
+      }
+    },
+    "model_id": "2026-12-30-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.5202,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "OYAKC"
+    },
+    {
+      "prob": 0.5188,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "RGYAS"
+    },
+    {
+      "prob": 0.5179,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "RYSAS"
+    },
+    {
+      "prob": 0.5163,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "PGSUS"
+    },
+    {
+      "prob": 0.5157,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TOASO"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.009360518976212089,
+    "all_trailed_rate": 0.6317158986328194,
+    "avoid_count": 120,
+    "avoid_hit_rate": 0.65,
+    "avoid_mean_excess": -0.008707694193311456,
+    "days": 24,
+    "hit_rate": 0.31666666666666665,
+    "mean_excess": -0.014221865775165553,
+    "mean_rank_ic": -0.005950896628695416,
+    "recommendations": 120
+  },
+  "session": "2026-12-30",
+  "top": [
+    {
+      "prob": 0.5202,
+      "rank": 1,
+      "ticker": "OYAKC"
+    },
+    {
+      "prob": 0.5188,
+      "rank": 2,
+      "ticker": "RGYAS"
+    },
+    {
+      "prob": 0.5179,
+      "rank": 3,
+      "ticker": "RYSAS"
+    },
+    {
+      "prob": 0.5163,
+      "rank": 4,
+      "ticker": "PGSUS"
+    },
+    {
+      "prob": 0.5157,
+      "rank": 5,
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.5141,
+      "rank": 6,
+      "ticker": "PETKM"
+    },
+    {
+      "prob": 0.5118,
+      "rank": 7,
+      "ticker": "MIATK"
+    },
+    {
+      "prob": 0.5083,
+      "rank": 8,
+      "ticker": "THYAO"
+    },
+    {
+      "prob": 0.5054,
+      "rank": 9,
+      "ticker": "FENER"
+    },
+    {
+      "prob": 0.5054,
+      "rank": 10,
+      "ticker": "SOKM"
+    }
+  ]
+}
