@@ -1,0 +1,247 @@
+{
+  "bottom": [
+    {
+      "prob": 0.4405,
+      "rank": 87,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "GEREL"
+    },
+    {
+      "prob": 0.4555,
+      "rank": 86,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "Relative_Return_1D"
+        },
+        {
+          "direction": "down",
+          "feature": "ADX_14"
+        }
+      ],
+      "ticker": "BRSAN"
+    },
+    {
+      "prob": 0.4569,
+      "rank": 85,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        },
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        }
+      ],
+      "ticker": "MEGMT"
+    },
+    {
+      "prob": 0.4662,
+      "rank": 84,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "GESAN"
+    },
+    {
+      "prob": 0.4726,
+      "rank": 83,
+      "reasons": [
+        {
+          "direction": "down",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "down",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ECILC"
+    }
+  ],
+  "eligible": 87,
+  "model": {
+    "checks": {
+      "data": {
+        "ok": true,
+        "quarantine_ratio": 0.017488
+      },
+      "drift": {
+        "ok": true,
+        "rank_corr": 0.9364656994969744
+      },
+      "health": {
+        "days": 120,
+        "mean_rank_ic": 0.07019639965252952,
+        "ok": true
+      },
+      "rows": {
+        "ok": true,
+        "train_rows": 126716
+      }
+    },
+    "model_id": "2026-12-31-001bde800d",
+    "recipe_id": "001bde800d",
+    "retrained": true,
+    "weights_changed": true
+  },
+  "recommendations": [
+    {
+      "prob": 0.5655,
+      "rank": 1,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "PGSUS"
+    },
+    {
+      "prob": 0.5637,
+      "rank": 2,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.5616,
+      "rank": 3,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "GLYHO"
+    },
+    {
+      "prob": 0.5573,
+      "rank": 4,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "RSI_Momentum_5D"
+        }
+      ],
+      "ticker": "THYAO"
+    },
+    {
+      "prob": 0.5532,
+      "rank": 5,
+      "reasons": [
+        {
+          "direction": "up",
+          "feature": "CMF_20"
+        },
+        {
+          "direction": "up",
+          "feature": "ATR_Normalized"
+        }
+      ],
+      "ticker": "ULKER"
+    }
+  ],
+  "scorecard_live": {
+    "all_mean_excess": -0.0089382586549475,
+    "all_trailed_rate": 0.6309472626875067,
+    "avoid_count": 125,
+    "avoid_hit_rate": 0.648,
+    "avoid_mean_excess": -0.009245710676496027,
+    "days": 25,
+    "hit_rate": 0.312,
+    "mean_excess": -0.014297950050383652,
+    "mean_rank_ic": -0.007266541026088621,
+    "recommendations": 125
+  },
+  "session": "2026-12-31",
+  "top": [
+    {
+      "prob": 0.5655,
+      "rank": 1,
+      "ticker": "PGSUS"
+    },
+    {
+      "prob": 0.5637,
+      "rank": 2,
+      "ticker": "TOASO"
+    },
+    {
+      "prob": 0.5616,
+      "rank": 3,
+      "ticker": "GLYHO"
+    },
+    {
+      "prob": 0.5573,
+      "rank": 4,
+      "ticker": "THYAO"
+    },
+    {
+      "prob": 0.5532,
+      "rank": 5,
+      "ticker": "ULKER"
+    },
+    {
+      "prob": 0.5528,
+      "rank": 6,
+      "ticker": "EREGL"
+    },
+    {
+      "prob": 0.5498,
+      "rank": 7,
+      "ticker": "TCELL"
+    },
+    {
+      "prob": 0.5497,
+      "rank": 8,
+      "ticker": "AYGAZ"
+    },
+    {
+      "prob": 0.5494,
+      "rank": 9,
+      "ticker": "YKBNK"
+    },
+    {
+      "prob": 0.549,
+      "rank": 10,
+      "ticker": "MPARK"
+    }
+  ]
+}
